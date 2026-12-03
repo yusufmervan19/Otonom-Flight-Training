@@ -6,12 +6,21 @@ Python koduyla **sabit kanatlı bir İHA'ya (Mini Talon V-tail) tam otonom kalk�
 Simülasyon: **Gazebo Harmonic + ArduPlane SITL (Plane-4.7.1) + pymavlink**. Ubuntu 22.04'te ve
 macOS'ta (Apple Silicon, sanal makinesiz) çalışır.
 
+## Nereden okunur?
+
+**`BASLA.html` dosyasına çift tıkla** – tarayıcıda biçimli açılır: üstteki menüden derslere geçersin,
+her dersin sonunda çözüm kodu "Çözümü göster" ile açılır. İnternet gerekmez.
+
+(`.md` dosyaları sayfaların kaynağıdır. GitHub'da zaten biçimli görünürler; VS Code'da **Cmd+Shift+V**
+/ **Ctrl+Shift+V** ile önizlenir. Düz metin editöründe `#` işaretleriyle görünmeleri normal.)
+
 ## Nasıl çalışılır?
 
 Her ders bir klasör. Her klasörde:
 
 ```
 dersler/0X_konu/
+├── ANLATIM.html    tarayıcıda açılan sayfa (ANLATIM.md'den üretilir)
 ├── ANLATIM.md      1) Anlatım: kavramlar, komutlar, kod parçaları
 │                   2) UYGULAMA: sonunda senin yazacağın program / yapacağın iş
 │                   3) DENEMELER: parametre değiştir, gözle, "neden?" diye sor
@@ -37,7 +46,9 @@ denemeleri yap. Çözümü kopyalamak yerine kendin yazmak, Ders 7'yi anlamanın
 
 | Yol | İçerik |
 |---|---|
-| `dersler/` | 7 ders: anlatım + uygulama kodu |
+| `BASLA.html` | Başlangıç sayfası: tarayıcıda aç |
+| `dersler/` | 7 ders: anlatım (`.html` + `.md`) + uygulama kodu |
+| `araclar/html_uret.py` | `.md` anlatımlardan `.html` sayfaları üretir (bir `.md`'yi değiştirdiysen çalıştır) |
 | `sim.sh` | Simülasyonu başlatır / durdurur (Gazebo + Mini Talon + SITL) |
 | `ortam.sh` | Ortam değişkenleri (Gazebo arama yolları, ArduPilot yolu). `sim.sh` kendisi yükler |
 | `params/minitalon_egitim.param` | Mini Talon için ayarlanmış kalkış/iniş parametreleri (açıklamalı) |
@@ -165,6 +176,16 @@ kurmak isteğe bağlı ama haritada uçağı ve görevi görmek için çok yarar
 | Uçak kalkmıyor / garip davranıyor | Önceki denemelerde değiştirdiğin parametreler eeprom'da kalır: `./sim.sh --wipe` |
 | macOS: `Library not loaded: ...dylib` | `kurulum/macos_gz_onar.sh && kurulum/kaynaklar.sh` |
 | Gazebo çok yavaş (RTF düşük) | `./sim.sh headless` + QGroundControl. Uçuş bozulmaz, sadece yavaşlar |
+
+## Anlatımları düzenlemek
+
+Kaynak `.md` dosyalarıdır; `.html`'leri elle düzenleme. Bir `ANLATIM.md`'yi veya bu README'yi
+değiştirdikten sonra sayfaları yeniden üret:
+
+```bash
+venv/bin/pip install markdown pygments      # bir kez
+venv/bin/python araclar/html_uret.py
+```
 
 ## Kaynaklar
 

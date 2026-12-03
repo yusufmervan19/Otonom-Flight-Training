@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otonom Uçuş Eğitimi</title>
+<style>
+:root { --mavi:#1f5fa8; --acik:#eef4fb; --kenar:#d0d7de; --yazi:#1f2328; --gri:#57606a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Segoe UI", Ubuntu, Roboto, sans-serif; color:var(--yazi);
+       line-height:1.65; font-size:17px; background:#f6f8fa; }
+nav { position:sticky; top:0; z-index:10; background:var(--mavi); padding:10px 24px; display:flex;
+      gap:18px; align-items:center; flex-wrap:wrap; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; opacity:.92; }
+nav a:hover { opacity:1; text-decoration:underline; }
+nav .bosluk { flex:1; }
+main { max-width:960px; margin:24px auto 60px; background:#fff; padding:36px 48px;
+       border:1px solid var(--kenar); border-radius:10px; }
+h1 { color:var(--mavi); border-bottom:3px solid var(--mavi); padding-bottom:10px; margin-top:0; }
+h2 { margin-top:2.2em; padding-bottom:6px; border-bottom:1px solid var(--kenar); }
+h2[id^="uygulama"] { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:10px 14px; color:#1b5e20; }
+h2[id^="denemeler"] { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; color:#8a5a00; }
+h2[id^="cozum"] { background:var(--acik); border:1px solid #b6cfee; border-radius:8px; padding:10px 14px; color:var(--mavi); }
+h3 { margin-top:1.6em; }
+a { color:var(--mavi); }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size:.88em; background:#eff1f3;
+       padding:.15em .4em; border-radius:4px; }
+pre { background:#1e2430; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto;
+      line-height:1.45; font-size:14px; }
+pre code { background:none; padding:0; color:inherit; font-size:inherit; }
+.codehilite { border-radius:8px; margin:1em 0; }
+.codehilite pre { margin:0; }
+table { border-collapse:collapse; margin:1em 0; width:100%; font-size:15px; display:block; overflow-x:auto; }
+th, td { border:1px solid var(--kenar); padding:7px 11px; text-align:left; vertical-align:top; }
+th { background:var(--acik); }
+tr:nth-child(even) td { background:#fafbfc; }
+blockquote { margin:1em 0; padding:10px 16px; background:#fff4e5; border-left:5px solid #f0a020;
+             border-radius:0 8px 8px 0; color:#4a3a1a; }
+blockquote p { margin:.3em 0; }
+hr { border:none; border-top:1px dashed var(--kenar); margin:2.5em 0; }
+details { border:1px solid #b6cfee; border-radius:8px; margin:1em 0; background:var(--acik); }
+details summary { cursor:pointer; padding:10px 14px; font-weight:600; color:var(--mavi); }
+details[open] summary { border-bottom:1px solid #b6cfee; }
+details .icerik { padding:0 14px 6px; background:#fff; border-radius:0 0 8px 8px; }
+.ipucu { color:var(--gri); font-size:15px; }
+.alt-nav { display:flex; justify-content:space-between; margin-top:3em; padding-top:1em;
+           border-top:1px solid var(--kenar); font-weight:600; }
+@media (max-width:700px) { main { padding:20px 16px; margin:0; border-radius:0; } }
+</style>
+</head>
+<body>
+<nav><a href="BASLA.html">⌂ Ana sayfa</a> <a href="dersler/01_gazebo_tanisma/ANLATIM.html" title="Ders 1 – Gazebo&#x27;yu tanıma">Ders 1</a> <a href="dersler/02_ardupilot_sitl/ANLATIM.html" title="Ders 2 – ArduPilot SITL ve MAVProxy">Ders 2</a> <a href="dersler/03_pymavlink_telemetri/ANLATIM.html" title="Ders 3 – Python ile araca bağlanmak (pymavlink) ve telemetri okumak">Ders 3</a> <a href="dersler/04_arm_mod_parametre/ANLATIM.html" title="Ders 4 – Hazırlık, parametre, mod ve arm">Ders 4</a> <a href="dersler/05_ilk_kalkis/ANLATIM.html" title="Ders 5 – İlk otonom kalkış (TAKEOFF modu)">Ders 5</a> <a href="dersler/06_gorev_yukleme/ANLATIM.html" title="Ders 6 – Görev (waypoint) yükleme">Ders 6</a> <a href="dersler/07_otonom_kalkis_inis/ANLATIM.html" title="Ders 7 – Otonom kalkış ve iniş (final)">Ders 7</a></nav>
+<main>
+<h1 id="otonom-ucus-egitimi-gazebo-ardupilot-ile-otonom-kalkis-ve-inis">Otonom Uçuş Eğitimi – Gazebo + ArduPilot ile otonom kalkış ve iniş</h1>
+<p>Yeni takım arkadaşları için adım adım eğitim: Gazebo'yu hiç bilmeden başlayıp, sonunda kendi yazdığın
+Python koduyla <strong>sabit kanatlı bir İHA'ya (Mini Talon V-tail) tam otonom kalkış, tur ve iniş</strong> yaptırırsın.</p>
+<p>Simülasyon: <strong>Gazebo Harmonic + ArduPlane SITL (Plane-4.7.1) + pymavlink</strong>. Ubuntu 22.04'te ve
+macOS'ta (Apple Silicon, sanal makinesiz) çalışır.</p>
+<h2 id="nereden-okunur">Nereden okunur?</h2>
+<p><strong><code>BASLA.html</code> dosyasına çift tıkla</strong> – tarayıcıda biçimli açılır: üstteki menüden derslere geçersin,
+her dersin sonunda çözüm kodu "Çözümü göster" ile açılır. İnternet gerekmez.</p>
+<p>(<code>.md</code> dosyaları sayfaların kaynağıdır. GitHub'da zaten biçimli görünürler; VS Code'da <strong>Cmd+Shift+V</strong>
+/ <strong>Ctrl+Shift+V</strong> ile önizlenir. Düz metin editöründe <code>#</code> işaretleriyle görünmeleri normal.)</p>
+<h2 id="nasil-calisilir">Nasıl çalışılır?</h2>
+<p>Her ders bir klasör. Her klasörde:</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>dersler/0X_konu/
+├── ANLATIM.html    tarayıcıda açılan sayfa (ANLATIM.md'den üretilir)
+├── ANLATIM.md      1) Anlatım: kavramlar, komutlar, kod parçaları
+│                   2) UYGULAMA: sonunda senin yazacağın program / yapacağın iş
+│                   3) DENEMELER: parametre değiştir, gözle, "neden?" diye sor
+└── uygulama/       4) Uygulamanın çözüm kodu (çalışır, test edildi)
+</code></pre></div>
+
+<p><strong>Önerilen yol:</strong> anlatımı oku → uygulamayı <strong>kendin</strong> yaz → çalıştır → takılırsan <code>uygulama/</code>'ya bak →
+denemeleri yap. Çözümü kopyalamak yerine kendin yazmak, Ders 7'yi anlamanın tek yolu.</p>
+<h2 id="dersler">Dersler</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ders</th>
+<th>Uygulama</th>
+<th>Süre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="dersler/01_gazebo_tanisma/ANLATIM.html">Gazebo'yu tanıma</a></td>
+<td>Kendi dünyanı (SDF) yaz: pist, düşen küre</td>
+<td>~1 sa</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="dersler/02_ardupilot_sitl/ANLATIM.html">ArduPilot SITL ve MAVProxy</a></td>
+<td>Simülasyonu elle başlat, MAVProxy komutlarıyla uçağı kaldır</td>
+<td>~1 sa</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="dersler/03_pymavlink_telemetri/ANLATIM.html">pymavlink ile telemetri</a></td>
+<td>Araca bağlanıp mod, açı, konum, hız okuyan program</td>
+<td>~1-1.5 sa</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="dersler/04_arm_mod_parametre/ANLATIM.html">Hazırlık, parametre, mod, arm</a></td>
+<td>Hazır olmayı bekle, parametre yaz, mod değiştir, arm/disarm — hepsini doğrulayarak</td>
+<td>~1 sa</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="dersler/05_ilk_kalkis/ANLATIM.html">İlk otonom kalkış</a></td>
+<td>TAKEOFF moduyla kalkış ve kalkışı ölçen rapor</td>
+<td>~1-1.5 sa</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="dersler/06_gorev_yukleme/ANLATIM.html">Görev (waypoint) yükleme</a></td>
+<td>Pist etrafında patern görevi oluştur, yükle, geri oku, doğrula</td>
+<td>~1.5 sa</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="dersler/07_otonom_kalkis_inis/ANLATIM.html"><strong>Otonom kalkış ve iniş</strong></a></td>
+<td>Kalkış → tur → iniş, uçuş raporu ve iniş değerlendirmesi</td>
+<td>~2 sa</td>
+</tr>
+</tbody>
+</table>
+<h2 id="klasor-yapisi">Klasör yapısı</h2>
+<table>
+<thead>
+<tr>
+<th>Yol</th>
+<th>İçerik</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BASLA.html</code></td>
+<td>Başlangıç sayfası: tarayıcıda aç</td>
+</tr>
+<tr>
+<td><code>dersler/</code></td>
+<td>7 ders: anlatım (<code>.html</code> + <code>.md</code>) + uygulama kodu</td>
+</tr>
+<tr>
+<td><code>araclar/html_uret.py</code></td>
+<td><code>.md</code> anlatımlardan <code>.html</code> sayfaları üretir (bir <code>.md</code>'yi değiştirdiysen çalıştır)</td>
+</tr>
+<tr>
+<td><code>sim.sh</code></td>
+<td>Simülasyonu başlatır / durdurur (Gazebo + Mini Talon + SITL)</td>
+</tr>
+<tr>
+<td><code>ortam.sh</code></td>
+<td>Ortam değişkenleri (Gazebo arama yolları, ArduPilot yolu). <code>sim.sh</code> kendisi yükler</td>
+</tr>
+<tr>
+<td><code>params/minitalon_egitim.param</code></td>
+<td>Mini Talon için ayarlanmış kalkış/iniş parametreleri (açıklamalı)</td>
+</tr>
+<tr>
+<td><code>kurulum/</code></td>
+<td>Ubuntu ve macOS kurulum betikleri</td>
+</tr>
+<tr>
+<td><code>kaynaklar/</code></td>
+<td><em>(kurulumda oluşur)</em> ArduPilot, ardupilot_gazebo, SITL_Models</td>
+</tr>
+<tr>
+<td><code>venv/</code></td>
+<td><em>(kurulumda oluşur)</em> Python sanal ortamı</td>
+</tr>
+<tr>
+<td><code>sitl/</code>, <code>loglar/</code></td>
+<td><em>(çalışınca oluşur)</em> SITL çalışma klasörü, uçuş telemetrisi CSV'leri</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="kurulum">Kurulum</h2>
+<p>Önce depoyu klonla (klasör adı ve yeri serbest):</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>git<span style="color: #F8F8F2"> </span>clone<span style="color: #F8F8F2"> </span>https://github.com/yusufmervan19/Otonom-Flight-Training.git
+<span style="color: #A6E22E">cd</span><span style="color: #F8F8F2"> </span>Otonom-Flight-Training
+</code></pre></div>
+
+<p>Kurulum ~10-15 GB disk ve 20-60 dakika sürer (ArduPilot ve bazı paketler derleniyor). Tek betik:</p>
+<h3 id="ubuntu-22-04-x86-64-veya-arm64">Ubuntu 22.04 (x86_64 veya ARM64)</h3>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>kurulum/ubuntu.sh
+</code></pre></div>
+
+<p>Ne yapar:</p>
+<ol>
+<li><strong>Gazebo Harmonic</strong>: OSRF'nin apt deposunu ekler, <code>gz-harmonic</code> paketini kurar</li>
+<li><strong>ardupilot_gazebo bağımlılıkları</strong>: <code>rapidjson-dev</code>, GStreamer geliştirme paketleri</li>
+<li><strong>Python ortamı</strong>: <code>venv/</code> + <code>pymavlink</code></li>
+<li><strong>Kaynaklar</strong> (<code>kurulum/kaynaklar.sh</code>): ArduPilot Plane-4.7.1'i indirir, ArduPilot'un
+   <code>install-prereqs-ubuntu.sh</code> betiğiyle derleyici, MAVProxy vb. kurar, SITL'i derler;
+   <code>ardupilot_gazebo</code> eklentisini ve <code>SITL_Models</code>'i (Mini Talon modeli) test edilen sürümleriyle indirip derler</li>
+</ol>
+<p><code>sudo</code> şifresi sorar. Bittiğinde <strong>oturumu kapatıp aç</strong> (veya <code>source ~/.profile</code>): ArduPilot'un kurulumu
+PATH'e satır ekliyor.</p>
+<blockquote>
+<p>Sanal makinede (UTM, VirtualBox) Gazebo arayüzü yazılımla çizildiği için yavaştır. Arayüzsüz
+<code>./sim.sh headless</code> çalıştırıp uçağı QGroundControl'den izlemek daha akıcı olur.</p>
+</blockquote>
+<h3 id="macos-apple-silicon-sanal-makinesiz">macOS (Apple Silicon, sanal makinesiz)</h3>
+<p>Önce <a href="https://brew.sh">Homebrew</a> ve Xcode komut satırı araçları (<code>xcode-select --install</code>). Sonra:</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>kurulum/macos.sh
+</code></pre></div>
+
+<p>Ne yapar:</p>
+<ol>
+<li><strong>Gazebo Harmonic</strong>: <code>osrf/simulation</code> Homebrew tap'ini ekler ve güvenilir işaretler (<code>brew trust</code>),
+   <code>openssl@3</code>, <code>rapidjson</code>, <code>gstreamer</code>, <code>python@3.13</code> ve <code>gz-harmonic</code>'i kurar</li>
+<li><strong>Paket onarımı</strong> (<code>kurulum/macos_gz_onar.sh</code>): <code>osrf/simulation</code>'ın hazır paketleri bazen
+   Homebrew'daki protobuf / dartsim'in <strong>eski</strong> sürümüne bağlı derlenmiş oluyor; Gazebo
+   <code>Library not loaded: .../libprotobuf.36.0.0.dylib</code> hatasıyla açılmaz. Betik tüm Gazebo
+   kütüphanelerini tarar ve bozuk olanları kaynaktan yeniden derler. Sorun yoksa bir şey yapmaz</li>
+<li><strong>Python ortamı</strong>: <code>venv/</code> (Homebrew Python 3.13) + <code>pymavlink</code>. macOS'ta sistem Python'u
+   kullanılmadığı için <strong>MAVProxy ve ArduPilot'un derleme araçları da venv'e</strong> kurulur</li>
+<li><strong>Kaynaklar</strong> (<code>kurulum/kaynaklar.sh</code>): Ubuntu'dakiyle aynı sürümler; ArduPilot SITL macOS'ta
+   doğrudan derlenir, <code>ardupilot_gazebo</code> Qt5 yolu verilerek derlenir</li>
+</ol>
+<p>macOS'a özel farklar (hepsini <code>sim.sh</code> kendisi halleder, bir şey yapman gerekmez):</p>
+<ul>
+<li>Gazebo sunucusu ve arayüzü <strong>ayrı süreçler</strong> olarak açılır (<code>gz sim -s</code> + <code>gz sim -g</code>); macOS'ta
+  tek komutla (<code>gz sim dunya.sdf</code>) arayüz açılmaz</li>
+<li>Port kontrolü <code>ss</code> yerine <code>lsof</code> ile</li>
+<li><code>arduplane</code> ayrı bir Terminal penceresi açmadan arka planda çalışır (çıktısı <code>/tmp/ArduPlane.log</code>)</li>
+</ul>
+<blockquote>
+<p><strong><code>brew upgrade</code> sonrası Gazebo açılmazsa:</strong> <code>kurulum/macos_gz_onar.sh &amp;&amp; kurulum/kaynaklar.sh</code></p>
+</blockquote>
+<h3 id="kurulumu-dogrula">Kurulumu doğrula</h3>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>--versions<span style="color: #F8F8F2">                       </span><span style="color: #959077"># 8.x</span>
+./sim.sh<span style="color: #F8F8F2"> </span>--wipe<span style="color: #F8F8F2">                         </span><span style="color: #959077"># ilk açılış: Gazebo arayüzü + pistte Mini Talon</span>
+venv/bin/python<span style="color: #F8F8F2"> </span>dersler/03_pymavlink_telemetri/uygulama/telemetri_oku.py<span style="color: #F8F8F2"> </span>--sure<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">10</span>
+./sim.sh<span style="color: #F8F8F2"> </span>stop
+</code></pre></div>
+
+<p>Son komuttan önce <code>MANUAL  DIS ... GPS fix=6 uydu=10</code> gibi satırlar görmelisin.</p>
+<h3 id="ardupilot-baska-bir-yerde-zaten-kuruluysa">ArduPilot başka bir yerde zaten kuruluysa</h3>
+<p><code>ortam.sh</code>, kaynakları varsayılan olarak <code>kaynaklar/</code> altında arar. Başka yerdeyse (ör. Golden-Hawks-UAV
+kurulumu) tekrar indirmek yerine:</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #A6E22E">export</span><span style="color: #F8F8F2"> KAYNAK_DIR</span><span style="color: #FF4689">=</span>~/savasan_iha<span style="color: #F8F8F2">        </span><span style="color: #959077"># ardupilot/, ardupilot_gazebo/, SITL_Models/ burada</span>
+</code></pre></div>
+
+<hr>
+<h2 id="simulasyonu-calistirma">Simülasyonu çalıştırma</h2>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>./sim.sh<span style="color: #F8F8F2">              </span><span style="color: #959077"># Gazebo sunucu + arayüz + SITL (MAVProxy arka planda)</span>
+./sim.sh<span style="color: #F8F8F2"> </span>headless<span style="color: #F8F8F2">     </span><span style="color: #959077"># arayüz yok, daha az işlemci</span>
+./sim.sh<span style="color: #F8F8F2"> </span>nogz<span style="color: #F8F8F2">         </span><span style="color: #959077"># Gazebo yok, ArduPilot'un kendi basit uçak modeli</span>
+./sim.sh<span style="color: #F8F8F2"> </span>--konsol<span style="color: #F8F8F2">     </span><span style="color: #959077"># MAVProxy komut satırı bu terminalde (Ders 2)</span>
+./sim.sh<span style="color: #F8F8F2"> </span>--wipe<span style="color: #F8F8F2">       </span><span style="color: #959077"># parametreleri sıfırla (ilk açılışta ve "bir şeyler bozuldu"da)</span>
+./sim.sh<span style="color: #F8F8F2"> </span>stop<span style="color: #F8F8F2">         </span><span style="color: #959077"># hepsini kapat</span>
+</code></pre></div>
+
+<p><code>./sim.sh</code> "Hazır" yazdığında betikler bağlanabilir. Her uçuştan önce simülasyonu <strong>yeniden başlat</strong>;
+yoksa uçak önceki uçuşun bittiği yerden (havada ya da pist ucunda) başlar.</p>
+<table>
+<thead>
+<tr>
+<th>MAVLink portu</th>
+<th>Kim kullanır</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>udp:127.0.0.1:14550</code></td>
+<td>QGroundControl (açınca kendiliğinden bağlanır)</td>
+</tr>
+<tr>
+<td><code>udp:127.0.0.1:14551</code></td>
+<td>Ders betikleri (<code>--baglanti</code> varsayılanı)</td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://docs.qgroundcontrol.com/master/en/qgc-user-guide/getting_started/download_and_install.html">QGroundControl</a>
+kurmak isteğe bağlı ama haritada uçağı ve görevi görmek için çok yararlı.</p>
+<h2 id="sik-karsilasilan-sorunlar">Sık karşılaşılan sorunlar</h2>
+<table>
+<thead>
+<tr>
+<th>Belirti</th>
+<th>Çözüm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HATA: Gazebo eklentisi 9002'de açılmadı</code></td>
+<td><code>sitl/minitalon/gz_server.log</code>'a bak. Çoğunlukla <code>kaynaklar/ardupilot_gazebo/build</code> derlenmemiş: <code>kurulum/kaynaklar.sh</code></td>
+</tr>
+<tr>
+<td><code>HEARTBEAT gelmedi</code></td>
+<td>Simülasyon açık mı? <code>./sim.sh</code> "Hazır" yazdı mı? <code>sitl/minitalon/sitl.log</code>'a bak</td>
+</tr>
+<tr>
+<td><code>No module named 'pexpect'</code> (Ubuntu)</td>
+<td>venv etkin bir kabukta <code>sim_vehicle.py</code>'yi elle çalıştırma; <code>sim.sh</code> bunu kendisi halleder</td>
+</tr>
+<tr>
+<td>PreArm geçmiyor, araç hazır olmuyor</td>
+<td>SITL açılışında 20-40 s normal. Daha uzunsa <code>./sim.sh --wipe</code></td>
+</tr>
+<tr>
+<td>Uçak kalkmıyor / garip davranıyor</td>
+<td>Önceki denemelerde değiştirdiğin parametreler eeprom'da kalır: <code>./sim.sh --wipe</code></td>
+</tr>
+<tr>
+<td>macOS: <code>Library not loaded: ...dylib</code></td>
+<td><code>kurulum/macos_gz_onar.sh &amp;&amp; kurulum/kaynaklar.sh</code></td>
+</tr>
+<tr>
+<td>Gazebo çok yavaş (RTF düşük)</td>
+<td><code>./sim.sh headless</code> + QGroundControl. Uçuş bozulmaz, sadece yavaşlar</td>
+</tr>
+</tbody>
+</table>
+<h2 id="anlatimlari-duzenlemek">Anlatımları düzenlemek</h2>
+<p>Kaynak <code>.md</code> dosyalarıdır; <code>.html</code>'leri elle düzenleme. Bir <code>ANLATIM.md</code>'yi veya bu README'yi
+değiştirdikten sonra sayfaları yeniden üret:</p>
+<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>venv/bin/pip<span style="color: #F8F8F2"> </span>install<span style="color: #F8F8F2"> </span>markdown<span style="color: #F8F8F2"> </span>pygments<span style="color: #F8F8F2">      </span><span style="color: #959077"># bir kez</span>
+venv/bin/python<span style="color: #F8F8F2"> </span>araclar/html_uret.py
+</code></pre></div>
+
+<h2 id="kaynaklar">Kaynaklar</h2>
+<ul>
+<li>ArduPlane belgeleri: https://ardupilot.org/plane/ (parametre listesi: <em>Full Parameter List</em>)</li>
+<li>MAVLink mesajları: https://mavlink.io/en/messages/common.html</li>
+<li>pymavlink: https://mavlink.io/en/mavgen_python/</li>
+<li>Gazebo Harmonic: https://gazebosim.org/docs/harmonic/</li>
+<li>ardupilot_gazebo: https://github.com/ArduPilot/ardupilot_gazebo</li>
+</ul>
+
+</main>
+</body>
+</html>

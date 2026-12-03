@@ -42,9 +42,9 @@ Gazebo dünyaları **SDF** (Simulation Description Format) adlı XML dosyalarıy
 ```xml
 <sdf version="1.9">
   <world name="dunyanin_adi">
-    <physics .../>            <!-- adım süresi, hız -->
-    <plugin .../>             <!-- dünya sistemleri: fizik, sahne yayını, kullanıcı komutları -->
-    <light .../>              <!-- güneş -->
+    <physics>...</physics>    <!-- adım süresi, hız -->
+    <plugin>...</plugin>      <!-- dünya sistemleri: fizik, sahne yayını, kullanıcı komutları -->
+    <light>...</light>        <!-- güneş -->
     <model name="...">        <!-- her nesne bir model -->
       <static>true</static>   <!-- hareket etmez (zemin, pist, bina) -->
       <pose>x y z roll pitch yaw</pose>
