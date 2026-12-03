@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ders 8 – Düğmeyle kalkış ve iniş</title>
+<link rel="stylesheet" href="../../stil.css">
+</head>
+<body>
+<nav>
+  <a href="../../BASLA.html">⌂ Ana sayfa</a>
+  <a href="../01_gazebo_tanisma/ANLATIM.html">Ders 1</a>
+  <a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2</a>
+  <a href="../03_pymavlink_telemetri/ANLATIM.html">Ders 3</a>
+  <a href="../04_arm_mod_parametre/ANLATIM.html">Ders 4</a>
+  <a href="../05_ilk_kalkis/ANLATIM.html">Ders 5</a>
+  <a href="../06_gorev_yukleme/ANLATIM.html">Ders 6</a>
+  <a href="../07_otonom_kalkis_inis/ANLATIM.html">Ders 7</a>
+  <a href="../08_arayuz_kalkis_inis/ANLATIM.html" class="aktif">Ders 8</a>
+</nav>
+<main>
+<h1>Ders 8 – Düğmeyle kalkış ve iniş</h1>
+
+<div class="ozet"><b>Bu derste öğreneceklerin:</b>
+<ul>
+  <li>Bir yer kontrol arayüzü nasıl kurulur: pencere ve uçakla konuşan parça neden ayrı</li>
+  <li><b>"İn" denince sabit kanatlı bir uçak nasıl iner</b>, mantığı ne olmalı</li>
+  <li>Düğmeler neden her zaman basılabilir değil</li>
+</ul></div>
+
+<h2>Arayüz</h2>
+<pre>
+ ┌─ Otonom Uçuş – Yer Kontrol ─────────────────────────────┐
+ │ Uçağın durumu                                           │
+ │  Bağlantı: evet     Uçuşa hazır: evet    Mod: TAKEOFF   │
+ │  Arm: ARM           Evre: tur atıyor     İrtifa: 40.2 m │
+ │  Hava hızı: 15 m/s  Gaz: %48             GPS: fix 6     │
+ │                                                         │
+ │   [   ARM   ]      [  KALKIŞ  ]      [   İNİŞ   ]       │
+ │                                                         │
+ │ Olaylar:                                                │
+ │  12:01:05  ARM tamam.                                   │
+ │  12:01:09  KALKIŞ başladı: hedef 40 m                   │
+ │  12:01:10  [UÇAK] Takeoff to 40m for 200.0m ...         │
+ └─────────────────────────────────────────────────────────┘
+</pre>
+
+<h2>Üç düğme, üç mantık</h2>
+<table>
+<tr><th>Düğme</th><th>Ne yapar</th><th>Ne zaman basılabilir</th></tr>
+<tr><td><b>ARM</b></td><td>MANUAL moduna geçer, sonra arm eder. MANUAL'de gaz yok, uçak yerinde bekler.</td>
+  <td>Uçak hazırsa (GPS + PreArm) ve henüz arm değilse</td></tr>
+<tr><td><b>KALKIŞ</b></td><td>Hedef yüksekliği (40 m) yazar ve TAKEOFF moduna geçer. Gazı açmak, hızlanmak,
+  kalkmak, tırmanmak ArduPilot'un işi (Ders 5). Uçak 40 m'de daire çizmeye başlar.</td>
+  <td>Arm edildiyse ve yerdeyse</td></tr>
+<tr><td><b>İNİŞ</b></td><td>İniş görevini hesaplar, yükler ve başlatır (aşağıda).</td>
+  <td>Havadaysa (15 m üstü) ve iniş henüz başlamadıysa</td></tr>
+</table>
+<p><b>Düğmeler neden kilitleniyor?</b> Yanlış zamanda basılan bir düğme tehlikelidir: yerdeki uçağa "in"
+demek, havadaki uçağa "kalk" demek ya da hazır olmayan uçağı arm etmek. Arayüz bunu baştan engelliyor.
+Gerçek yer istasyonlarında da durum böyle.</p>
+
+<h2>"İn" denince uçak nasıl inmeli?</h2>
+<p>Drone için iniş kolay: olduğu yerde dur, yavaşça alçal. <b>Uçak bunu yapamaz.</b> Havada kalmak için hep
+ileri gitmek zorunda, ve inmek için:</p>
+<ol>
+  <li><b>Pistin hizasına</b> gelmeli. Pistin yanına değil, ekseninin üstüne inmeli.</li>
+  <li><b>Pistin doğru ucundan</b> yaklaşmalı ki önünde durmak için yeterli pist kalsın.</li>
+  <li><b>Uzaktan</b>, yavaş yavaş alçalarak gelmeli. Ani dalış hız kazandırır, uçak pisti aşar.</li>
+  <li>Yere değmeden hemen önce <b>burnunu kaldırıp</b> yavaşlamalı (flare). Yoksa sert vurur.</li>
+</ol>
+<p>Bu yüzden "İN" düğmesi uçağa doğrudan "alçal" demiyor. Pilotların kullandığı <b>pist trafik
+düzeni</b>ni bir görev olarak çiziyor:</p>
+<pre>
+                       (uçak burada daire çiziyor)
+                                 ○
+        2) pistin yanına geç  ●─────────────────────────●  1) DO_LAND_START
+           (700, 350) 60 m    │                            "iniş buradan başlar"
+                              │  pistin yanından geriye uç
+                              ▼
+        3) pistin gerisi      ●  (-1100, 350) 60 m
+                              │
+        4) final başı         ●──────────────────────────> [   PİST   ]
+           (-1100, 0) 40 m       pist ekseninde, 40 m'den        ▲
+                                 süzülerek alçal            5) iniş noktası (-300, 0)
+</pre>
+<p>Kodun yaptığı, sırasıyla (<code>inis()</code> fonksiyonu):</p>
+<ol>
+  <li><b>Pist nerede?</b> Uçaktan ev konumunu (home) ister. Ev = kalkış noktası = pistin ortası.</li>
+  <li><b>İniş görevini hesapla:</b> yukarıdaki noktaları piste göre metre olarak tanımlayıp enlem/boylama çevirir (Ders 6).</li>
+  <li><b>Yükle:</b> görevi uçağa gönderir ve uçağın "kabul ettim" demesini bekler.</li>
+  <li><b>Başlat:</b> görevi 1. satırdan (<code>DO_LAND_START</code>) başlatıp uçağı <code>AUTO</code>'ya alır.</li>
+</ol>
+<p>Ondan sonra iniş ArduPilot'un işi: noktaları sırayla uçar, final başından iniş noktasına düz bir çizgiyle
+süzülür, ~2 m'de flare yapar, teker koyar, durur ve birkaç saniye sonra motoru kendisi kapatır (disarm).</p>
+<div class="not"><b>Neden önce pistin yanına gidiyor?</b> Uçak pistin kuzey ucunda daire çiziyor. Doğrudan
+iniş noktasına dönse, pisti yanlış yönden ya da yandan keserdi. Pistin yanından geriye uçup pistin
+gerisinde dönmek, uçağı pist eksenine ve doğru yöne oturtuyor.</div>
+
+<h2>Kodun mantığı</h2>
+<p><a href="uygulama/arayuz.py"><code>uygulama/arayuz.py</code></a> iki parçadan oluşur:</p>
+<pre>
+  ┌──────────── Arayuz (pencere) ────────────┐        ┌─────────── Arac (arka plan) ───────────┐
+  │ saniyede 4 kez: durumu ekrana yaz,       │ durum  │ sürekli: mesaj al → durumu güncelle    │
+  │   düğmeleri aç/kapat, olayları göster    │ <───── │   (Ders 3'teki kalıp)                  │
+  │ düğmeye basılınca: komut kuyruğuna       │ komut  │ kuyrukta iş varsa uygula:              │
+  │   'arm' / 'kalkis' / 'inis' bırak        │ ─────> │   arm() / kalkis() / inis()            │
+  └──────────────────────────────────────────┘        │   (gönder → doğrula, Ders 4'teki kural)│
+                                                      └────────────────────────────────────────┘
+</pre>
+<p><b>Neden iki parça?</b> Uçaktan cevap beklemek saniyeler sürebilir. Bu bekleme pencerenin içinde olsaydı
+pencere donar, hiçbir şey göstermezdi. Bu yüzden uçakla konuşan kısım ayrı bir iş parçacığında (thread) çalışıyor;
+pencere sadece ortak "durum"u okuyor ve kuyruğa iş bırakıyor.</p>
+
+<div class="kutu uygulama">
+<h2>Uygulama</h2>
+<ol>
+  <li>Simülasyonu yeni aç: <code>./sim.sh</code>. Gazebo'da uçağı takibe al.</li>
+  <li>Arayüzü aç:
+<pre>venv/bin/python dersler/08_arayuz_kalkis_inis/uygulama/arayuz.py</pre></li>
+  <li>"Uçuşa hazır: evet" olana kadar bekle (~30 sn). Bu sırada hangi düğmeler açık, hangileri kilitli?</li>
+  <li><b>ARM</b>'a bas. Mod MANUAL, Arm: ARM oldu. Uçak kımıldamadı, neden?</li>
+  <li><b>KALKIŞ</b>'a bas. Gazebo'da kalkışı izle. Evre "kalkış"tan "tur atıyor"a geçince uçak 40 m'de daire çiziyor.</li>
+  <li><b>İNİŞ</b>'e bas. Evre "iniş yaklaşması" olur. Gazebo'da uçağın önce pistin yanına gidip geriye uçtuğunu,
+    sonra dönüp pistin ekseninde süzüldüğünü izle. Evre "final / iniş" olur, teker koyar ve
+    olaylarda "Uçak DISARM oldu – iniş tamamlandı" yazar (~3-4 dakika).</li>
+</ol>
+</div>
+
+<div class="kutu deneme">
+<h2>Denemeler</h2>
+<ol>
+  <li>Kalkış sırasında, uçak henüz 15 m'nin altındayken İNİŞ düğmesine bakmaya çalış. Neden kilitli?</li>
+  <li>Koddaki <code>KALKIS_IRTIFA = 40</code>'ı 80 yap. İniş yaklaşması nasıl değişti? (İpucu: uçak önce 60 m'ye alçalmalı.)</li>
+  <li>Koddaki <code>FINAL_BASI = (-1100, 0, 40)</code>'ı <code>(-600, 0, 40)</code> yap: final kısalır, süzülme dikleşir.
+    İniş nasıl görünüyor? Uçak pistte mi duruyor?</li>
+</ol>
+</div>
+
+<p>Bu eğitimin sonu. Artık simülasyonun parçalarını, uçağa nasıl komut verildiğini ve otonom kalkış-inişin
+mantığını biliyorsun. Buradan sonra: <a href="https://github.com/yusufmervan19/Golden-Hawks-UAV">Golden-Hawks-UAV</a>
+projesindeki kamikaze görevi ve tam yer kontrol istasyonu.</p>
+
+<div class="alt-nav"><a href="../07_otonom_kalkis_inis/ANLATIM.html">← Ders 7 – Otonom kalkış ve iniş</a><a href="../../BASLA.html">Ana sayfa ⌂</a></div>
+</main>
+</body>
+</html>

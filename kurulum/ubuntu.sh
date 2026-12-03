@@ -7,7 +7,7 @@ cd "$KOK"
 
 echo "=== 1/4 Gazebo Harmonic (OSRF apt deposu) ==="
 sudo apt-get update
-sudo apt-get install -y curl lsb-release gnupg git python3-venv
+sudo apt-get install -y curl lsb-release gnupg git python3-venv python3-tk   # python3-tk: Ders 8 arayüzü
 sudo curl -fsSL https://packages.osrfoundation.org/gazebo.gpg \
   --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
 echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" \

@@ -17,7 +17,7 @@ brew trust osrf/simulation 2>/dev/null || true
 # openssl@3 ayrı kurulmazsa brew aynı süreçte onu iki kez kilitleyip
 # "has already locked .../openssl@3" hatasıyla düşebiliyor
 brew install openssl@3
-brew install rapidjson gstreamer python@3.13
+brew install rapidjson gstreamer python@3.13 python-tk@3.13   # python-tk: Ders 8 arayüzü (tkinter)
 brew install osrf/simulation/gz-harmonic
 
 echo "=== 2/4 Hazır paket (bottle) uyumsuzluklarını onar ==="
