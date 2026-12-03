@@ -64,7 +64,7 @@ hepsini_durdur() {
 if [ "$MOD" = "stop" ]; then hepsini_durdur; exit 0; fi
 hepsini_durdur   # önceki oturumdan kalanlar portları tutmasın
 
-[ -x "$SIM_VEHICLE" ] || { echo "HATA: $SIM_VEHICLE yok. Önce kurulumu yap (README > Kurulum)."; exit 1; }
+[ -x "$SIM_VEHICLE" ] || { echo "HATA: $SIM_VEHICLE yok. Önce kurulumu yap (BASLA.html > Kurulum)."; exit 1; }
 
 COMMON=(-v ArduPlane --no-rebuild $WIPE --out udp:127.0.0.1:14550 --out udp:127.0.0.1:14551)
 

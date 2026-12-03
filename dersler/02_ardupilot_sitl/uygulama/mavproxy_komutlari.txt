@@ -1,4 +1,4 @@
-# Ders 2 – Uygulama çözümü (2/2): MAVProxy komut satırından elle kalkış
+# Ders 2 – ders kodu (2/2): MAVProxy komut satırından elle kalkış
 # Simülasyonu "./sim.sh --konsol" ile (veya sitl_elle_baslat.sh ile) aç; MAVProxy istemi
 # (MANUAL>) gelince komutları SIRAYLA yaz. '#' ile başlayan satırlar açıklama, yazma.
 

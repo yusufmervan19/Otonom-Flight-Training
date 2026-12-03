@@ -1,6 +1,6 @@
 <?xml version="1.0" ?>
 <!--
-  Ders 1 – Uygulama çözümü: ilk Gazebo dünyası
+  Ders 1 – ders kodu: ilk Gazebo dünyası
   Çalıştır:
     Ubuntu : gz sim -r ilk_dunya.sdf
     macOS  : gz sim -s -r ilk_dunya.sdf   (bir terminal)   +   gz sim -g   (ikinci terminal)

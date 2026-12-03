@@ -1,0 +1,37 @@
+/* Tüm ders sayfalarının ortak görünümü */
+:root { --mavi:#1f5fa8; --acik:#eef4fb; --kenar:#d0d7de; --yazi:#1f2328; --gri:#57606a; }
+* { box-sizing: border-box; }
+body { margin:0; font-family:-apple-system,"Segoe UI",Ubuntu,Roboto,sans-serif; color:var(--yazi);
+       line-height:1.7; font-size:17px; background:#f6f8fa; }
+nav { position:sticky; top:0; z-index:10; background:var(--mavi); padding:10px 24px; display:flex;
+      gap:18px; flex-wrap:wrap; box-shadow:0 1px 4px rgba(0,0,0,.2); }
+nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+nav a:hover, nav a.aktif { text-decoration:underline; }
+main { max-width:900px; margin:24px auto 60px; background:#fff; padding:32px 44px;
+       border:1px solid var(--kenar); border-radius:10px; }
+h1 { color:var(--mavi); border-bottom:3px solid var(--mavi); padding-bottom:8px; margin-top:0; }
+h2 { margin-top:2em; padding-bottom:4px; border-bottom:1px solid var(--kenar); }
+a { color:var(--mavi); }
+code { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:.88em; background:#eff1f3;
+       padding:.1em .4em; border-radius:4px; }
+pre { background:#1e2430; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto;
+      line-height:1.45; font-size:14px; }
+pre code { background:none; padding:0; color:inherit; }
+pre .yorum { color:#8b949e; }
+table { border-collapse:collapse; margin:1em 0; width:100%; font-size:15.5px; }
+th, td { border:1px solid var(--kenar); padding:7px 11px; text-align:left; vertical-align:top; }
+th { background:var(--acik); }
+.ozet { background:var(--acik); border:1px solid #b6cfee; border-radius:8px; padding:12px 18px; }
+.ozet ul { margin:.3em 0; padding-left:1.3em; }
+.kutu { border-radius:8px; padding:14px 20px; margin:1.6em 0; }
+.kutu h2 { margin-top:0; border:none; }
+.uygulama { background:#e8f5e9; border:1px solid #a5d6a7; }
+.uygulama h2 { color:#1b5e20; }
+.deneme { background:#fff8e1; border:1px solid #ffe082; }
+.deneme h2 { color:#8a5a00; }
+.not { background:#fff4e5; border-left:5px solid #f0a020; padding:8px 14px; border-radius:0 8px 8px 0; margin:1em 0; }
+.ipucu { background:#f3e8fd; border-left:5px solid #8250df; padding:8px 14px; border-radius:0 8px 8px 0; margin:1em 0; }
+ol li, ul li { margin:.25em 0; }
+.alt-nav { display:flex; justify-content:space-between; margin-top:2.5em; padding-top:1em;
+           border-top:1px solid var(--kenar); font-weight:600; }
+@media (max-width:700px) { main { padding:18px 14px; margin:0; border-radius:0; } }

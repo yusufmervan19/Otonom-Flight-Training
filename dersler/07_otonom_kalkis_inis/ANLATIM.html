@@ -3,638 +3,136 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ders 7 – Otonom kalkış ve iniş (final)</title>
-<style>
-:root { --mavi:#1f5fa8; --acik:#eef4fb; --kenar:#d0d7de; --yazi:#1f2328; --gri:#57606a; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: -apple-system, "Segoe UI", Ubuntu, Roboto, sans-serif; color:var(--yazi);
-       line-height:1.65; font-size:17px; background:#f6f8fa; }
-nav { position:sticky; top:0; z-index:10; background:var(--mavi); padding:10px 24px; display:flex;
-      gap:18px; align-items:center; flex-wrap:wrap; box-shadow:0 1px 4px rgba(0,0,0,.2); }
-nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; opacity:.92; }
-nav a:hover { opacity:1; text-decoration:underline; }
-nav .bosluk { flex:1; }
-main { max-width:960px; margin:24px auto 60px; background:#fff; padding:36px 48px;
-       border:1px solid var(--kenar); border-radius:10px; }
-h1 { color:var(--mavi); border-bottom:3px solid var(--mavi); padding-bottom:10px; margin-top:0; }
-h2 { margin-top:2.2em; padding-bottom:6px; border-bottom:1px solid var(--kenar); }
-h2[id^="uygulama"] { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:10px 14px; color:#1b5e20; }
-h2[id^="denemeler"] { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; color:#8a5a00; }
-h2[id^="cozum"] { background:var(--acik); border:1px solid #b6cfee; border-radius:8px; padding:10px 14px; color:var(--mavi); }
-h3 { margin-top:1.6em; }
-a { color:var(--mavi); }
-code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size:.88em; background:#eff1f3;
-       padding:.15em .4em; border-radius:4px; }
-pre { background:#1e2430; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto;
-      line-height:1.45; font-size:14px; }
-pre code { background:none; padding:0; color:inherit; font-size:inherit; }
-.codehilite { border-radius:8px; margin:1em 0; }
-.codehilite pre { margin:0; }
-table { border-collapse:collapse; margin:1em 0; width:100%; font-size:15px; display:block; overflow-x:auto; }
-th, td { border:1px solid var(--kenar); padding:7px 11px; text-align:left; vertical-align:top; }
-th { background:var(--acik); }
-tr:nth-child(even) td { background:#fafbfc; }
-blockquote { margin:1em 0; padding:10px 16px; background:#fff4e5; border-left:5px solid #f0a020;
-             border-radius:0 8px 8px 0; color:#4a3a1a; }
-blockquote p { margin:.3em 0; }
-hr { border:none; border-top:1px dashed var(--kenar); margin:2.5em 0; }
-details { border:1px solid #b6cfee; border-radius:8px; margin:1em 0; background:var(--acik); }
-details summary { cursor:pointer; padding:10px 14px; font-weight:600; color:var(--mavi); }
-details[open] summary { border-bottom:1px solid #b6cfee; }
-details .icerik { padding:0 14px 6px; background:#fff; border-radius:0 0 8px 8px; }
-.ipucu { color:var(--gri); font-size:15px; }
-.alt-nav { display:flex; justify-content:space-between; margin-top:3em; padding-top:1em;
-           border-top:1px solid var(--kenar); font-weight:600; }
-@media (max-width:700px) { main { padding:20px 16px; margin:0; border-radius:0; } }
-</style>
+<title>Ders 7 – Otonom kalkış ve iniş</title>
+<link rel="stylesheet" href="../../stil.css">
 </head>
 <body>
-<nav><a href="../../BASLA.html">⌂ Ana sayfa</a> <a href="../01_gazebo_tanisma/ANLATIM.html" title="Ders 1 – Gazebo&#x27;yu tanıma">Ders 1</a> <a href="../02_ardupilot_sitl/ANLATIM.html" title="Ders 2 – ArduPilot SITL ve MAVProxy">Ders 2</a> <a href="../03_pymavlink_telemetri/ANLATIM.html" title="Ders 3 – Python ile araca bağlanmak (pymavlink) ve telemetri okumak">Ders 3</a> <a href="../04_arm_mod_parametre/ANLATIM.html" title="Ders 4 – Hazırlık, parametre, mod ve arm">Ders 4</a> <a href="../05_ilk_kalkis/ANLATIM.html" title="Ders 5 – İlk otonom kalkış (TAKEOFF modu)">Ders 5</a> <a href="../06_gorev_yukleme/ANLATIM.html" title="Ders 6 – Görev (waypoint) yükleme">Ders 6</a> <a href="../07_otonom_kalkis_inis/ANLATIM.html" style="text-decoration:underline" title="Ders 7 – Otonom kalkış ve iniş (final)">Ders 7</a></nav>
+<nav>
+  <a href="../../BASLA.html">⌂ Ana sayfa</a>
+  <a href="../01_gazebo_tanisma/ANLATIM.html">Ders 1</a>
+  <a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2</a>
+  <a href="../03_pymavlink_telemetri/ANLATIM.html">Ders 3</a>
+  <a href="../04_arm_mod_parametre/ANLATIM.html">Ders 4</a>
+  <a href="../05_ilk_kalkis/ANLATIM.html">Ders 5</a>
+  <a href="../06_gorev_yukleme/ANLATIM.html">Ders 6</a>
+  <a href="../07_otonom_kalkis_inis/ANLATIM.html" class="aktif">Ders 7</a>
+</nav>
 <main>
-<h1 id="ders-7-otonom-kalkis-ve-inis-final">Ders 7 – Otonom kalkış ve iniş (final)</h1>
-<p><strong>Hedef:</strong> Önceki altı dersi birleştirip uçağa <strong>tam otonom kalkış → trafik paterni → iniş</strong> yaptırmak,
-inişin evrelerini ve onları yöneten parametreleri anlamak, uçuşu sayılarla değerlendirmek.</p>
-<p><strong>Süre:</strong> ~2 saat + denemeler  <strong>Ön koşul:</strong> Ders 3-6</p>
-<hr>
-<h2 id="1-inis-neden-kalkistan-zor">1. İniş neden kalkıştan zor?</h2>
-<p>Kalkışta hata payı geniştir: tam gaz, burun yukarı, irtifa kazan. İnişte ise uçak <strong>yavaş</strong>, <strong>alçak</strong>
-ve <strong>enerjisini azaltırken</strong> üç şeyi aynı anda tutturmalıdır:</p>
+<h1>Ders 7 – Otonom kalkış ve iniş</h1>
+
+<div class="ozet"><b>Bu derste öğreneceklerin:</b>
 <ul>
-<li><strong>Nokta:</strong> pistin başında, eksenin üzerinde temas</li>
-<li><strong>Hız:</strong> stall hızının üstünde ama gereğinden hızlı değil (pist yetmez)</li>
-<li><strong>Alçalma hızı:</strong> temas anında küçük (≈0.3-0.5 m/s). Büyükse gövde/iniş takımı hasar görür</li>
+  <li>Önceki derslerin parçaları tek programda nasıl birleşiyor</li>
+  <li>Otonom iniş nasıl olur, hangi evrelerden geçer</li>
+  <li>Uçuş raporu: kalkış ve iniş başarılı mı, neye göre karar veriliyor</li>
+</ul></div>
+
+<h2>Parçalar birleşiyor</h2>
+<p><a href="uygulama/kalkis_inis.py"><code>uygulama/kalkis_inis.py</code></a> yeni bir şey icat etmiyor; önceki
+derslerin parçalarını sırayla kullanıyor:</p>
+<table>
+<tr><th>Adım</th><th>Nereden tanıyorsun</th></tr>
+<tr><td>Bağlan, mesajları iste</td><td>Ders 3</td></tr>
+<tr><td>Hazır olmasını bekle, ev konumunu al</td><td>Ders 4, 6</td></tr>
+<tr><td>Görevi oluştur ve yükle (bu kez sonuna iniş ekli)</td><td>Ders 6</td></tr>
+<tr><td>MANUAL → ARM → AUTO</td><td>Ders 4</td></tr>
+<tr><td>Uçuşu izle: dinle → durumu güncelle → olayları yakala → yazdır</td><td>Ders 3, 5</td></tr>
+<tr><td>Rapor ver</td><td>Ders 5</td></tr>
+</table>
+<p><code>AUTO</code> moduna geçince uçak görevi kendi uçar. <b>Kod uçağı uçurmuyor, sadece görevi veriyor ve
+izliyor.</b> Bu yüzden kodu Ctrl+C ile durdursan bile uçak uçmaya devam eder.</p>
+
+<h2>Görev</h2>
+<pre>
+        WP3 (700, 350) <----------- WP2 (700, 0)
+           |                           ^
+           |  rüzgar altı (mansap)     |  tırmanış
+           v                           |
+        WP5 (-1100, 350)          [ PİST 1500 m ]  <- kalkış (0, 0)
+           |                           ^
+           +------> WP6 (-1100, 0) ----+-> İNİŞ noktası (-300, 0)
+                    final başı, 40 m      uçak buraya doğru süzülür
+</pre>
+<p>Ders 6'daki tura iki şey eklendi:</p>
+<ul>
+  <li><code>DO_LAND_START</code>: "iniş buradan başlıyor" işareti. Uçuşta bir sorun olur ve uçak eve dön (RTL) moduna
+    geçerse, buraya atlar ve inişi kendisi yapar. Bir güvenlik ağı.</li>
+  <li><code>NAV_LAND</code>: iniş noktası. Uçak final başından (40 m) bu noktaya düz bir çizgiyle alçalır.</li>
 </ul>
-<h2 id="2-inisin-evreleri">2. İnişin evreleri</h2>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>  mansap (60 m)        final başı (40 m)                           iniş noktası
- ──────────────┐            ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●──────&gt;  pist
-               │              ＼ süzülme eğimi 40/800 ≈ 2.9°        ＼
-               └──────────&gt;     ＼                    ön-flare ↓   ＼ flare  ＼ temas → koşu → disarm
-                                  ＼                   (10 m)       ＼ (2 m)
-</code></pre></div>
 
+<h2>İniş nasıl olur?</h2>
+<pre>
+ final başı (40 m)
+      ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━●──────>  pist
+        ＼  süzülme: hafif eğimle alçalır   ＼
+          ＼                                 ＼ flare (2 m): gaz azalır, burun kalkar
+            ＼                                 ＼ temas → yavaşlar → 3 sn sonra motor kapanır
+</pre>
 <table>
-<thead>
-<tr>
-<th>Evre</th>
-<th>Ne olur</th>
-<th>Yöneten parametreler</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Yaklaşma</strong></td>
-<td><code>DO_LAND_START</code>'tan sonra mansap → final başı. Pist eksenine hizalanır</td>
-<td>görev noktaları, <code>WP_RADIUS</code></td>
-</tr>
-<tr>
-<td><strong>Süzülme</strong></td>
-<td>Final başından iniş noktasına düz bir eğim çizilir, uçak bu çizgiyi izler</td>
-<td><code>NAV_LAND</code> konumu, <code>LAND_SLOPE_RCALC</code></td>
-</tr>
-<tr>
-<td><strong>Ön-flare</strong></td>
-<td>Yere yakın, hız azaltılır</td>
-<td><code>LAND_PF_ALT</code>, <code>LAND_PF_SEC</code>, <code>LAND_PF_ARSPD</code></td>
-</tr>
-<tr>
-<td><strong>Flare</strong></td>
-<td>Gaz azalır, burun kalkar, alçalma hızı <code>TECS_LAND_SINK</code>'e indirilir</td>
-<td><code>LAND_FLARE_ALT</code>, <code>LAND_FLARE_SEC</code>, <code>TECS_LAND_SINK</code>, <code>LAND_PITCH_DEG</code></td>
-</tr>
-<tr>
-<td><strong>Temas + koşu</strong></td>
-<td>Teker yere değer, uçak yavaşlar</td>
-<td><code>LAND_DISARMDELAY</code> (kaç s sonra disarm)</td>
-</tr>
-</tbody>
+<tr><th>Evre</th><th>Ne olur</th></tr>
+<tr><td><b>Yaklaşma</b></td><td>Uçak tur atıp pistin hizasına gelir</td></tr>
+<tr><td><b>Süzülme</b></td><td>Yaklaşık 3° eğimle iniş noktasına doğru alçalır</td></tr>
+<tr><td><b>Flare</b></td><td>Yere ~2 m kala gazı azaltır ve burnunu kaldırır. Amaç yere yavaşça değmek</td></tr>
+<tr><td><b>Temas</b></td><td>Tekerler yere değer, uçak durur, birkaç saniye sonra kendini disarm eder</td></tr>
 </table>
-<p><strong>Flare</strong> şu iki koşuldan <strong>önce gerçekleşen</strong> ile başlar: yere <code>LAND_FLARE_ALT</code> metre kala <strong>veya</strong>
-temasa <code>LAND_FLARE_SEC</code> saniye kala.</p>
-<p><strong>TECS</strong> (Total Energy Control System): ArduPlane'in hız ve irtifayı birlikte yöneten kontrolcüsü.
-Gaz ile toplam enerjiyi (hız + irtifa), pitch ile ikisi arasındaki dağılımı ayarlar. Bu modelde
-<strong>hava hızı sensörü yok</strong> (<code>ARSPD_TYPE=0</code>); bu yüzden yaklaşma hızını <code>TECS_LAND_ARSPD</code> değil,
-<strong>sabit gaz</strong> <code>TECS_LAND_THR</code> belirler.</p>
-<h2 id="3-do-land-start-ve-rtl-autoland">3. DO_LAND_START ve RTL_AUTOLAND</h2>
-<p>Görevin ortasına koyduğumuz <code>DO_LAND_START</code> bir yere gitmez; "<strong>iniş dizisi buradan başlar</strong>" diye
-işaret koyar. Uçuş sırasında bir sorun olur da RTL'e geçilirse (<code>RTL_AUTOLAND = 2</code>), uçak eve gidip
-tur atmak yerine doğrudan bu işarete atlar ve <strong>inişi otomatik yapar</strong>. Yarışmada ve gerçek uçuşta
-bu bir güvenlik ağıdır.</p>
-<h2 id="4-bizim-ayarlar-nasil-bulundu">4. Bizim ayarlar nasıl bulundu?</h2>
-<p><code>params/minitalon_egitim.param</code>'daki iniş değerleri Golden-Hawks-UAV projesinde deneme uçuşlarıyla bulundu.
-Her denemede <strong>tek bir şey</strong> değiştirildi ve temas alçalma hızı ölçüldü:</p>
-<table>
-<thead>
-<tr>
-<th>Deneme</th>
-<th>Değişiklik</th>
-<th>Temas alçalması</th>
-<th>Ne öğrenildi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>başlangıç (<code>mini_talon_vtail.param</code>)</td>
-<td>~3.7 m/s</td>
-<td>V-kuyruk komutları doyuyor (<code>MIXING_GAIN</code> 0.5)</td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>MIXING_GAIN 1.0</code></td>
-<td>2.5</td>
-<td>Kuyruk tam açıldı ama döngü kazancı 2 katına çıktı → salınım</td>
-</tr>
-<tr>
-<td>3</td>
-<td>pitch PID'leri yarıya</td>
-<td>1.3 (ama flare'de 4.3)</td>
-<td>Gaz 0'a inince modelde gerçek dışı pitch sıçraması</td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>THR_MIN 12</code> + <code>LAND_OPTIONS 1</code></td>
-<td>2.5</td>
-<td>Sıçrama gitti; ani gaz düşüşü burnu düşürüyor</td>
-</tr>
-<tr>
-<td>5</td>
-<td><code>LAND_THR_SLEW 20</code></td>
-<td>2.0</td>
-<td>Yaklaşma hızı çok düşük (11.7 m/s), kuyruk etkisiz</td>
-</tr>
-<tr>
-<td>6</td>
-<td><code>TECS_LAND_THR 55</code></td>
-<td><strong>~1.5-1.75</strong></td>
-<td>Yaklaşma 13.4 m/s → en iyi sonuç (bugünkü ayar)</td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>LAND_FLARE_ALT 3</code>, <code>LAND_FLARE_SEC 2.5</code></td>
-<td>2.3</td>
-<td>Erken flare daha kötü → geri alındı</td>
-</tr>
-</tbody>
-</table>
-<p>Kalan sınır modelin kendisi: Gazebo'daki Mini Talon'un motoru gerçekçi olmayacak kadar güçlü ve gaz
-değişimleri büyük pitch momenti yaratıyor. Yani <strong>mevcut ayarla iniş, sert iniş sınırının (1.5 m/s)
-tam üzerinde.</strong> Bu dersin denemelerindeki asıl meydan okuma bu.</p>
-<hr>
-<h2 id="uygulama-otonom-kalkis-inis">UYGULAMA – Otonom kalkış-iniş</h2>
-<p><code>kalkis_inis.py</code> adında bir betik yaz. Önceki derslerin fonksiyonlarını kullan:</p>
+<p>Bu evrelerin ayarları (<code>LAND_FLARE_ALT</code>, <code>TECS_LAND_SINK</code> vb.) <code>params/minitalon_egitim.param</code>
+dosyasında, her birinin ne işe yaradığı yazılı.</p>
+
+<h2>Kodun mantığı: uçuşu izleme</h2>
+<p>En önemli kısım <code>ucusu_izle()</code>. Ders 3'teki döngünün aynısı, üstüne "olay" kontrolleri eklenmiş:</p>
+<pre>
+ döngü:
+   mesaj al → durumu güncelle (mod, irtifa, hız, hangi waypoint'te)
+   irtifa hedefin %90'ına geldi mi?          → [OLAY] Kalkış tamam
+   şu anki görev satırı NAV_LAND mı?          → [OLAY] İniş başladı
+   iniş başladı ve yere 3 m'den az kaldı mı?  → alçalma hızını kaydet (en büyüğünü tut)
+   irtifa 0.5 m'nin altına indi mi?           → [OLAY] Yere temas
+   uçak disarm oldu mu?                       → [OLAY] Uçuş bitti, döngüden çık
+   saniyede bir: ekrana ve CSV dosyasına yaz
+</pre>
+<p>Sonra <code>rapor()</code> karar verir. <b>İniş başarılı</b> sayılması için üç şart var:</p>
 <ol>
-<li><strong>Bağlan</strong> (Ders 3): <code>GLOBAL_POSITION_INT</code> ve <code>VFR_HUD</code>'u <strong>10 Hz</strong> iste (temas anını kaçırmamak için)</li>
-<li><strong>Hazırlan</strong> (Ders 4): GPS + PreArm bekle, home'u al</li>
-<li><strong>Görev</strong> (Ders 6), pist 1500 m, home pistin ortasında, irtifalar home'a göre:</li>
+  <li>Uçak durdu ve disarm oldu</li>
+  <li>Durduğu yer pistin içinde</li>
+  <li>Yere son 3 m'de alçalma hızı <b>1.5 m/s'den küçük</b>; büyükse "sert iniş"</li>
 </ol>
-<table>
-<thead>
-<tr>
-<th>Sıra</th>
-<th>Komut</th>
-<th>(ileri, sağ) m</th>
-<th>İrtifa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>0</td>
-<td>home</td>
-<td>–</td>
-<td>–</td>
-</tr>
-<tr>
-<td>1</td>
-<td><code>NAV_TAKEOFF</code> (p1 = 12)</td>
-<td>(0, 0)</td>
-<td><code>--irtifa</code> (50)</td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>NAV_WAYPOINT</code> – tırmanış</td>
-<td>(700, 0)</td>
-<td>50</td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>NAV_WAYPOINT</code> – sağa dönüş</td>
-<td>(700, 350)</td>
-<td>60</td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>DO_LAND_START</code></td>
-<td>(700, 350)</td>
-<td>–</td>
-</tr>
-<tr>
-<td>5</td>
-<td><code>NAV_WAYPOINT</code> – mansap sonu</td>
-<td>(-1100, 350)</td>
-<td>60</td>
-</tr>
-<tr>
-<td>6</td>
-<td><code>NAV_WAYPOINT</code> – final başı</td>
-<td>(-1100, 0)</td>
-<td>40</td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>NAV_LAND</code></td>
-<td>(-300, 0)</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
-<p>Yükle, doğrula, <code>MISSION_SET_CURRENT</code> ile 1. öğeden başlat
-4. <strong>Kalk:</strong> <code>MANUAL</code> → arm → <code>AUTO</code> (AUTO + arm = <code>NAV_TAKEOFF</code> başlar)
-5. <strong>İzle</strong> (saniyede bir satır + CSV): mod, arm, irtifa, hava/yer hızı, gaz, WP, pist eksenine göre konum
-   (<code>konumdan_piste()</code>: <code>pistten_konuma</code>'nın tersi). Olaylar:
-   - irtifa ≥ %90 hedef → <strong>kalkış tamam</strong>
-   - <code>MISSION_CURRENT.seq</code> = NAV_LAND'in sırası → <strong>iniş başladı</strong>
-   - iniş başladıktan sonra irtifa &lt; 3 m iken <strong>en büyük alçalma hızını</strong> tut (<code>-VFR_HUD.climb</code>)
-   - irtifa &lt; 0.5 m → <strong>temas</strong>;  kalkıştan sonra disarm → <strong>uçuş bitti</strong>
-6. <strong>Rapor:</strong> kalkış başarılı mı; iniş başarılı mı = disarm oldu <strong>ve</strong> pist içinde (±750 m, ±50 m)
-   <strong>ve</strong> son 3 m'de alçalma ≤ 1.5 m/s; duruş noktası; süre. Çıkış kodu: başarılı 0, değilse 2</p>
-<p><code>Ctrl+C</code> ile betiği durdurursan uçak <strong>uçmaya devam eder</strong> (görev araçta, betikte değil!). Bunu
-kullanıcıya söyle.</p>
-<p><strong>Çalıştır</strong> (her seferinde simülasyonu yeni aç):</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>./sim.sh
-venv/bin/python<span style="color: #F8F8F2"> </span>dersler/07_otonom_kalkis_inis/uygulama/kalkis_inis.py
-</code></pre></div>
 
-<p><strong>Beklenen sonuç</strong> (~4.5 dk). Gazebo'da kalkışı, sağa dönüşü, mansabı, finali ve teker koyuşu izle:</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>[OLAY] Kalkış tamam: 45.2 m, 8 s
-   &gt;&gt; Mission: 4 LandStart
-   &gt;&gt; Mission: 7 Land
-[OLAY] İniş yaklaşması başladı (NAV_LAND aktif)
-   &gt;&gt; Landing glide slope 2.9 degrees
-   &gt;&gt; Flare 1.9m sink=0.67 speed=13.4 dist=48.8
-[OLAY] Yere temas (~271 s)
-   &gt;&gt; Auto disarmed
-================ UÇUŞ RAPORU ================
-Kalkış : BAŞARILI  (hedef 50 m, en yüksek 60.1 m, 8 s'de)
-İniş   : BAŞARISIZ  (pist içinde=True, son 3 m'de en büyük alçalma 1.52 m/s, sınır 1.5 m/s -&gt; SERT İNİŞ)
-Duruş  : pist ekseninde -327.7 m ileri, -0.0 m sağ (iniş noktasından -27.7 m ileride)
-</code></pre></div>
-
-<p>Evet, "BAŞARISIZ": uçak pistin ortasına, eksenden sapmadan indi ama temas alçalması sınırın hemen
-üstünde (bkz. bölüm 4). Senin işin bunu iyileştirmek. ↓</p>
-<h2 id="denemeler">DENEMELER</h2>
-<p><strong>Ana meydan okuma: inişi BAŞARILI yap</strong> (son 3 m'de alçalma ≤ 1.5 m/s, pist içinde).
-Kurallar: her denemede <strong>tek</strong> parametre değiştir, her denemeden önce <code>./sim.sh --wipe</code>, parametreyi
-betikten <code>param_yaz</code> ile (arm'dan önce) ya da <code>params/minitalon_egitim.param</code>'dan değiştir, sonucu
-tabloya yaz (bölüm 4'teki gibi). Başlangıç fikirleri:</p>
+<div class="kutu uygulama">
+<h2>Uygulama</h2>
 <ol>
-<li><code>TECS_LAND_SINK</code> (0.3): flare'de hedef alçalma. 0.2 yapınca ne oluyor?</li>
-<li><code>LAND_FLARE_ALT</code> / <code>LAND_FLARE_SEC</code>: deneme 7 erken flare'i denedi; ya daha geç (1.5 m / 1 s)?</li>
-<li><code>TECS_LAND_THR</code> (55): 50 ve 60. Yaklaşma hızı (<code>hava</code>) ve temas nasıl değişti?</li>
-<li><code>LAND_PITCH_DEG</code> (1): flare sonrası asgari pitch. 3-5 yap.</li>
-<li>Final eğimini değiştir: <code>FINAL_BASI_WP</code> irtifasını 30 veya 50 yap (eğim 2.1° / 3.6°).</li>
-<li><code>ARSPD_TYPE 100</code> (SITL sanal hava hızı sensörü) yap; artık <code>TECS_LAND_ARSPD</code> (13) devreye girer.
-   İniş nasıl değişti? (Gerçek uçakta hava hızı sensörü neden önemli?)</li>
+  <li>Simülasyonu <b>yeni</b> aç: <code>./sim.sh</code>. Gazebo'da uçağı takibe al.</li>
+  <li>Çalıştır (uçuş ~4.5 dakika):
+<pre>venv/bin/python dersler/07_otonom_kalkis_inis/uygulama/kalkis_inis.py</pre></li>
+  <li>Gazebo'da izle: kalkış, sağa dönüş, uzun düz bacak, finale dönüş, süzülme, flare, teker koyma.</li>
+  <li>Terminalde <code>[OLAY]</code> satırlarını ve uçağın kendi mesajlarını (<code>&gt;&gt;</code> ile başlayanlar) takip et:
+    <code>Mission: 7 Land</code>, <code>Flare 1.9m ...</code>, <code>Auto disarmed</code>.</li>
+  <li>Sondaki rapora bak. Bugünkü ayarlarla tipik sonuç:
+<pre>Kalkış : BAŞARILI  (hedef 50 m, en yüksek 60.1 m, 8 s'de)
+İniş   : BAŞARISIZ (pist içinde=True, son 3 m'de en büyük alçalma 1.52 m/s, sınır 1.5 m/s -> SERT İNİŞ)
+Duruş  : pist ekseninde -327.7 m ileri, -0.0 m sağ</pre>
+    Uçak pistin tam ortasına indi ama yere değme hızı sınırın biraz üstünde. Bu, Gazebo'daki uçak modelinin
+    fazla güçlü motorundan kaynaklanıyor ve aşağıdaki ilk denemenin konusu.</li>
+  <li>Uçuş kaydı <code>loglar/ucus_....csv</code> dosyasında. Bir tablo programında açıp irtifa sütununun grafiğini çiz.</li>
 </ol>
-<p><strong>Diğer denemeler:</strong></p>
-<ol start="7">
-<li><strong>Güvenlik ağı:</strong> Uçak mansaptayken (WP=3) QGC'den veya MAVProxy'den <code>RTL</code> ver. <code>RTL_AUTOLAND=2</code>
-   sayesinde ne oluyor? Sonra <code>RTL_AUTOLAND 0</code> yapıp tekrarla.</li>
-<li>İniş noktasını <code>(-500, 0)</code> yap. Uçak pist içinde kalıyor mu? Duruş noktası iniş noktasından ne kadar ileride?</li>
-<li><code>PIST_YONU_DEG</code>'i 90 yap: uçak hangi yöne kalkıp iniyor? Gazebo pisti kuzeye bakıyor; neden bu
-   simülasyonda yanlış ama gerçek bir pistte doğru ayar olabilir?</li>
-<li>CSV'den irtifa, hava hızı ve gazı zamana göre çiz; son 30 s'yi büyüt. Flare'in başladığı anı ve
-    gazın azalışını grafikte göster.</li>
-<li>Görev bittikten sonra uçağı yeniden kaldırıp ikinci bir tur + iniş yaptıran bir "dokun-kalk"
-    (touch-and-go) görevi tasarla.</li>
+</div>
+
+<div class="kutu deneme">
+<h2>Denemeler</h2>
+<p>Her denemede <b>tek</b> bir şey değiştir. Her denemeden önce <code>./sim.sh --wipe</code> ile aç.</p>
+<ol>
+  <li><b>İnişi başarılı yap:</b> <code>params/minitalon_egitim.param</code>'da <code>TECS_LAND_SINK</code>'i (flare'de hedef
+    alçalma hızı) 0.3'ten 0.2'ye çek. Sonuç değişti mi? Başka hangi ayarı denemek isterdin?</li>
+  <li><b>Güvenlik ağı:</b> uçak uzun düz bacaktayken (ekranda <code>WP=5</code>) QGroundControl'den veya
+    <code>./sim.sh --konsol</code> ile açıp MAVProxy'den <code>mode RTL</code> ver. Uçak eve mi gidiyor, inişe mi geçiyor? Neden?</li>
+  <li>Koddaki <code>INIS_NOKTASI = (-300, 0)</code>'ı <code>(-500, 0)</code> yap. Uçak yine pistte duruyor mu?</li>
 </ol>
-<h2 id="cozum">Çözüm</h2>
-<details><summary>Çözümü göster: <code>uygulama/kalkis_inis.py</code> (314 satır)</summary><div class="icerik"><p class="ipucu">Önce kendin yazmayı dene. Dosyanın kendisi: <a href="uygulama/kalkis_inis.py">uygulama/kalkis_inis.py</a></p><div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><span style="color: #959077">#!/usr/bin/env python3</span>
-<span style="color: #E6DB74">"""</span>
-<span style="color: #E6DB74">Ders 7 – Final: tam otonom kalkış -&gt; trafik paterni -&gt; iniş, ve uçuş raporu.</span>
+</div>
 
-<span style="color: #E6DB74">Önceki derslerde yazdığın her şey burada birleşiyor:</span>
-<span style="color: #E6DB74">  Ders 3: bağlantı ve telemetri      Ders 4: hazırlık, mod, arm</span>
-<span style="color: #E6DB74">  Ders 5: kalkışı ölçmek             Ders 6: görev oluşturma ve yükleme</span>
-<span style="color: #E6DB74">Yeni olan: görevin sonuna İNİŞ dizisi (DO_LAND_START + final + NAV_LAND) ve inişin</span>
-<span style="color: #E6DB74">değerlendirilmesi (pistte mi durdu, ne kadar sert temas etti).</span>
-
-<span style="color: #E6DB74">Görev (üstten bakış, pist kuzeye bakıyor, pist 1500 m, home pistin ortasında):</span>
-
-<span style="color: #E6DB74">        WP3 (700, 350) &lt;----------- WP2 (700, 0)</span>
-<span style="color: #E6DB74">           |                           ^</span>
-<span style="color: #E6DB74">           |  mansap (downwind)        |  tırmanış</span>
-<span style="color: #E6DB74">           v                           |</span>
-<span style="color: #E6DB74">        WP5 (-1100, 350)          [ PİST ]  &lt;- kalkış (0, 0)</span>
-<span style="color: #E6DB74">           |                           ^</span>
-<span style="color: #E6DB74">           +------&gt; WP6 (-1100, 0) ----+-&gt; İNİŞ noktası (-300, 0), pist üzerinde kuzeye doğru</span>
-<span style="color: #E6DB74">                    final başı (40 m)       süzülme eğimi 40 m / 800 m ≈ 2.9°</span>
-
-<span style="color: #E6DB74">Kullanım (simülasyonu YENİ açmış olarak, depo kökünden):</span>
-<span style="color: #E6DB74">  ./sim.sh</span>
-<span style="color: #E6DB74">  venv/bin/python dersler/07_otonom_kalkis_inis/uygulama/kalkis_inis.py [--irtifa 50]</span>
-<span style="color: #E6DB74">Çıkış kodu: 0 = kalkış ve iniş başarılı, 2 = başarısız (rapor neden olduğunu söyler)</span>
-<span style="color: #E6DB74">"""</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> argparse</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> csv</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> math</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> os</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> sys</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> time</span>
-<span style="color: #FF4689">from</span><span style="color: #F8F8F2"> datetime </span><span style="color: #FF4689">import</span> <span style="color: #F8F8F2">datetime</span>
-
-<span style="color: #FF4689">from</span><span style="color: #F8F8F2"> pymavlink </span><span style="color: #FF4689">import</span> <span style="color: #F8F8F2">mavutil</span>
-
-<span style="color: #F8F8F2">C</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink</span>
-
-<span style="color: #959077"># ---- Pist ve görev geometrisi (metre, pist eksenine göre: ileri, sağ) --------------------</span>
-<span style="color: #F8F8F2">PIST_YONU_DEG</span> <span style="color: #FF4689">=</span> <span style="color: #AE81FF">0.0</span>
-<span style="color: #F8F8F2">PIST_UZUNLUK_M</span> <span style="color: #FF4689">=</span> <span style="color: #AE81FF">1500.0</span>
-<span style="color: #F8F8F2">PIST_GENISLIK_M</span> <span style="color: #FF4689">=</span> <span style="color: #AE81FF">100.0</span>
-<span style="color: #F8F8F2">TIRMANIS_WP</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">(</span><span style="color: #AE81FF">700</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-<span style="color: #F8F8F2">DONUS_WP</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">(</span><span style="color: #AE81FF">700</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">350</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">60</span><span style="color: #F8F8F2">)</span>
-<span style="color: #F8F8F2">MANSAP_SONU_WP</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">(</span><span style="color: #FF4689">-</span><span style="color: #AE81FF">1100</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">350</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">60</span><span style="color: #F8F8F2">)</span>
-<span style="color: #F8F8F2">FINAL_BASI_WP</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">(</span><span style="color: #FF4689">-</span><span style="color: #AE81FF">1100</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">40</span><span style="color: #F8F8F2">)</span>
-<span style="color: #F8F8F2">INIS_NOKTASI</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">(</span><span style="color: #FF4689">-</span><span style="color: #AE81FF">300</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-<span style="color: #F8F8F2">SERT_INIS_MS</span> <span style="color: #FF4689">=</span> <span style="color: #AE81FF">1.5</span>            <span style="color: #959077"># yere son 3 m'de bundan hızlı alçalma -&gt; "sert iniş"</span>
-<span style="color: #F8F8F2">DUNYA_YARICAPI_M</span> <span style="color: #FF4689">=</span> <span style="color: #AE81FF">6378137.0</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">pistten_konuma</span><span style="color: #F8F8F2">(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">ileri_m,</span> <span style="color: #F8F8F2">sag_m):</span>
-    <span style="color: #F8F8F2">yon</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(PIST_YONU_DEG)</span>
-    <span style="color: #F8F8F2">kuzey</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ileri_m</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(yon)</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">sag_m</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">sin(yon)</span>
-    <span style="color: #F8F8F2">dogu</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ileri_m</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">sin(yon)</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">sag_m</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(yon)</span>
-    <span style="color: #F8F8F2">dlat</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">degrees(kuzey</span> <span style="color: #FF4689">/</span> <span style="color: #F8F8F2">DUNYA_YARICAPI_M)</span>
-    <span style="color: #F8F8F2">dlon</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">degrees(dogu</span> <span style="color: #FF4689">/</span> <span style="color: #F8F8F2">(DUNYA_YARICAPI_M</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(home_lat))))</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">home_lat</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">dlat,</span> <span style="color: #F8F8F2">home_lon</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">dlon</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">konumdan_piste</span><span style="color: #F8F8F2">(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">lat,</span> <span style="color: #F8F8F2">lon):</span>
-<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">"""pistten_konuma'nın tersi: enlem/boylam -&gt; (ileri, sağ) metre."""</span>
-    <span style="color: #F8F8F2">kuzey</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(lat</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">home_lat)</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">DUNYA_YARICAPI_M</span>
-    <span style="color: #F8F8F2">dogu</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(lon</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">home_lon)</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">DUNYA_YARICAPI_M</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(home_lat))</span>
-    <span style="color: #F8F8F2">yon</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">radians(PIST_YONU_DEG)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">(kuzey</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(yon)</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">dogu</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">sin(yon),</span>
-            <span style="color: #FF4689">-</span><span style="color: #F8F8F2">kuzey</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">sin(yon)</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">dogu</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">math</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">cos(yon))</span>
-
-
-<span style="color: #959077"># ---- Bağlantı ve hazırlık (Ders 3-4) ---------------------------------------------------</span>
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">baglan</span><span style="color: #F8F8F2">(adres):</span>
-    <span style="color: #F8F8F2">m</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink_connection(adres,</span> <span style="color: #F8F8F2">source_system</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">250</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[BAĞLANTI] {</span><span style="color: #F8F8F2">adres</span><span style="color: #E6DB74">} bekleniyor..."</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">wait_heartbeat(timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">30</span><span style="color: #F8F8F2">)</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"HEARTBEAT gelmedi. Simülasyon açık mı? (./sim.sh)"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">request_data_stream_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_DATA_STREAM_ALL,</span> <span style="color: #AE81FF">4</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #959077"># Temas anını kaçırmamak için konum ve HUD 10 Hz</span>
-    <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">mesaj_id</span> <span style="color: #FF4689">in</span> <span style="color: #F8F8F2">(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAVLINK_MSG_ID_GLOBAL_POSITION_INT,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAVLINK_MSG_ID_VFR_HUD):</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span>
-                                <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_SET_MESSAGE_INTERVAL,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">mesaj_id,</span> <span style="color: #AE81FF">100000</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">m</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">ucusa_hazir_bekle</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">120</span><span style="color: #F8F8F2">):</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[HAZIRLIK] GPS ve ön-uçuş kontrolleri bekleniyor..."</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">prearm_ok</span> <span style="color: #FF4689">=</span> <span style="color: #66D9EF">False</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'GPS_RAW_INT'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'SYS_STATUS'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #66D9EF">continue</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'GPS_RAW_INT'</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">fix_type</span> <span style="color: #FF4689">&gt;=</span> <span style="color: #AE81FF">3</span>
-        <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'SYS_STATUS'</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #F8F8F2">prearm_ok</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">bool</span><span style="color: #F8F8F2">(msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">onboard_control_sensors_health</span> <span style="color: #FF4689">&amp;</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_SYS_STATUS_PREARM_CHECK)</span>
-        <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'STATUSTEXT'</span> <span style="color: #FF4689">and</span> <span style="color: #E6DB74">'PreArm'</span> <span style="color: #FF4689">in</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">prearm_ok:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[HAZIRLIK] Araç hazır."</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"Araç zamanında hazır olmadı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">home_al</span><span style="color: #F8F8F2">(m):</span>
-    <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">_</span> <span style="color: #FF4689">in</span> <span style="color: #A6E22E">range</span><span style="color: #F8F8F2">(</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">):</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_REQUEST_MESSAGE,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span>
-                                <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAVLINK_MSG_ID_HOME_POSITION,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'HOME_POSITION'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg:</span>
-            <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">latitude</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">1e7</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">longitude</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">1e7</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"Home alınamadı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">mod_ayarla</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">mod_adi,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">):</span>
-    <span style="color: #F8F8F2">mod_no</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mode_mapping()[mod_adi]</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">set_mode(mod_no)</span>
-        <span style="color: #F8F8F2">hb</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'HEARTBEAT'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">hb</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">hb</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_srcSystem()</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">hb</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">custom_mode</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">mod_no:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[MOD] {</span><span style="color: #F8F8F2">mod_adi</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">mod_adi</span><span style="color: #E6DB74">} moduna geçilemedi"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">arm_et</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2">):</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span>
-                                <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_COMPONENT_ARM_DISARM,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">1</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">_</span> <span style="color: #FF4689">in</span> <span style="color: #A6E22E">range</span><span style="color: #F8F8F2">(</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">):</span>
-            <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'HEARTBEAT'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_srcSystem()</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system</span> \
-                    <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">base_mode</span> <span style="color: #FF4689">&amp;</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MODE_FLAG_SAFETY_ARMED:</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[ARM] tamam"</span><span style="color: #F8F8F2">)</span>
-                <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"ARM yapılamadı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #959077"># ---- Görev (Ders 6 + iniş dizisi) -------------------------------------------------------</span>
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">gorev_olustur</span><span style="color: #F8F8F2">(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">irtifa):</span>
-    <span style="color: #F8F8F2">REL</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_FRAME_GLOBAL_RELATIVE_ALT_INT</span>
-
-    <span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">oge</span><span style="color: #F8F8F2">(komut,</span> <span style="color: #F8F8F2">ileri,</span> <span style="color: #F8F8F2">sag,</span> <span style="color: #F8F8F2">alt,</span> <span style="color: #F8F8F2">p1</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">):</span>
-        <span style="color: #F8F8F2">lat,</span> <span style="color: #F8F8F2">lon</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">pistten_konuma(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">ileri,</span> <span style="color: #F8F8F2">sag)</span>
-        <span style="color: #66D9EF">return</span> <span style="color: #A6E22E">dict</span><span style="color: #F8F8F2">(komut</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">komut,</span> <span style="color: #F8F8F2">frame</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">REL,</span> <span style="color: #F8F8F2">lat</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">lat,</span> <span style="color: #F8F8F2">lon</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">lon,</span> <span style="color: #F8F8F2">alt</span><span style="color: #FF4689">=</span><span style="color: #A6E22E">float</span><span style="color: #F8F8F2">(alt),</span> <span style="color: #F8F8F2">p1</span><span style="color: #FF4689">=</span><span style="color: #A6E22E">float</span><span style="color: #F8F8F2">(p1))</span>
-
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">[</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_WAYPOINT,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">),</span>                     <span style="color: #959077"># 0: home</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_TAKEOFF,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">irtifa,</span> <span style="color: #F8F8F2">p1</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">12</span><span style="color: #F8F8F2">),</span>          <span style="color: #959077"># 1: kalkış</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_WAYPOINT,</span> <span style="color: #FF4689">*</span><span style="color: #F8F8F2">TIRMANIS_WP,</span> <span style="color: #F8F8F2">irtifa),</span>        <span style="color: #959077"># 2: tırmanış</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_WAYPOINT,</span> <span style="color: #FF4689">*</span><span style="color: #F8F8F2">DONUS_WP),</span>                   <span style="color: #959077"># 3: sağa dönüş</span>
-        <span style="color: #959077"># 4: İniş dizisinin BAŞLANGIÇ İŞARETİ. Kendisi bir yere gitmez. RTL olursa</span>
-        <span style="color: #959077">#    (RTL_AUTOLAND=2) uçak doğrudan buraya atlar ve inişi buradan yapar.</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_DO_LAND_START,</span> <span style="color: #F8F8F2">DONUS_WP[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">DONUS_WP[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">],</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">),</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_WAYPOINT,</span> <span style="color: #FF4689">*</span><span style="color: #F8F8F2">MANSAP_SONU_WP),</span>             <span style="color: #959077"># 5: mansap sonu</span>
-        <span style="color: #959077"># 6: Final başı. İniş eğimi BU noktadan iniş noktasına çizilir.</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_WAYPOINT,</span> <span style="color: #FF4689">*</span><span style="color: #F8F8F2">FINAL_BASI_WP),</span>
-        <span style="color: #959077"># 7: İniş. irtifa 0 = home seviyesi. Uçak bu noktaya süzülür, flare yapar, teker koyar.</span>
-        <span style="color: #F8F8F2">oge(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_LAND,</span> <span style="color: #FF4689">*</span><span style="color: #F8F8F2">INIS_NOKTASI,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">),</span>
-    <span style="color: #F8F8F2">]</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">gorev_yukle</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">ogeler):</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mission_count_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #A6E22E">len</span><span style="color: #F8F8F2">(ogeler),</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_TYPE_MISSION)</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #66D9EF">True</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'MISSION_REQUEST_INT'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'MISSION_REQUEST'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'MISSION_ACK'</span><span style="color: #F8F8F2">],</span>
-                           <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"Görev yükleme zaman aşımı"</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'MISSION_ACK'</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">type</span> <span style="color: #FF4689">!=</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_ACCEPTED:</span>
-                <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"Görev reddedildi, hata kodu {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">type</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">break</span>
-        <span style="color: #F8F8F2">o</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ogeler[msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">seq]</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mission_item_int_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">seq,</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'frame'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'komut'</span><span style="color: #F8F8F2">],</span>
-                                    <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">1</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'p1'</span><span style="color: #F8F8F2">],</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span>
-                                    <span style="color: #A6E22E">int</span><span style="color: #F8F8F2">(o[</span><span style="color: #E6DB74">'lat'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">*</span> <span style="color: #AE81FF">1e7</span><span style="color: #F8F8F2">),</span> <span style="color: #A6E22E">int</span><span style="color: #F8F8F2">(o[</span><span style="color: #E6DB74">'lon'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">*</span> <span style="color: #AE81FF">1e7</span><span style="color: #F8F8F2">),</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'alt'</span><span style="color: #F8F8F2">],</span>
-                                    <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_TYPE_MISSION)</span>
-    <span style="color: #959077"># Kısa doğrulama: araçtaki öğe sayısı</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mission_request_list_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_TYPE_MISSION)</span>
-    <span style="color: #F8F8F2">cevap</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'MISSION_COUNT'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">cevap</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span> <span style="color: #FF4689">or</span> <span style="color: #F8F8F2">cevap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">count</span> <span style="color: #FF4689">!=</span> <span style="color: #A6E22E">len</span><span style="color: #F8F8F2">(ogeler):</span>
-        <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"Görev doğrulanamadı"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mission_ack_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_ACCEPTED,</span>
-                           <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MISSION_TYPE_MISSION)</span>
-    <span style="color: #959077"># Görev 1. öğeden (kalkış) başlasın</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mission_set_current_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[GÖREV] {</span><span style="color: #A6E22E">len</span><span style="color: #F8F8F2">(ogeler)</span><span style="color: #E6DB74">} öğe yüklendi ve doğrulandı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #959077"># ---- Uçuşu izleme ----------------------------------------------------------------------</span>
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">ucusu_izle</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">home,</span> <span style="color: #F8F8F2">irtifa,</span> <span style="color: #F8F8F2">inis_sira,</span> <span style="color: #F8F8F2">csv_yolu,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">900</span><span style="color: #F8F8F2">):</span>
-    <span style="color: #F8F8F2">home_lat,</span> <span style="color: #F8F8F2">home_lon</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">home</span>
-    <span style="color: #F8F8F2">d</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">dict</span><span style="color: #F8F8F2">(mod</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'?'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">armed</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">lat</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">home_lat,</span> <span style="color: #F8F8F2">lon</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">irtifa</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">,</span>
-             <span style="color: #F8F8F2">hava</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">yer</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">gaz</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">dikey</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">wp</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">o</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">dict</span><span style="color: #F8F8F2">(max_irtifa</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">kalkis_ok</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">False</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">kalkis_s</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">None</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">inis_basladi</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">False</span><span style="color: #F8F8F2">,</span>
-             <span style="color: #F8F8F2">temas_s</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">None</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">disarm</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">False</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">max_alcalma</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">0.0</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">t0</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span>
-    <span style="color: #F8F8F2">son</span> <span style="color: #FF4689">=</span> <span style="color: #FF4689">-</span><span style="color: #AE81FF">1.0</span>
-    <span style="color: #66D9EF">with</span> <span style="color: #A6E22E">open</span><span style="color: #F8F8F2">(csv_yolu,</span> <span style="color: #E6DB74">'w'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">newline</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">''</span><span style="color: #F8F8F2">)</span> <span style="color: #66D9EF">as</span> <span style="color: #F8F8F2">f:</span>
-        <span style="color: #F8F8F2">w</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">csv</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">writer(f)</span>
-        <span style="color: #F8F8F2">w</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">writerow([</span><span style="color: #E6DB74">'t_s'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'mod'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'armed'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'irtifa_m'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'hava_hizi'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'yer_hizi'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'gaz'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'dikey_hiz'</span><span style="color: #F8F8F2">,</span>
-                    <span style="color: #E6DB74">'wp'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'pist_ileri_m'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'pist_sag_m'</span><span style="color: #F8F8F2">])</span>
-        <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">t0</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">zaman_asimi:</span>
-            <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #FF4689">not</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span>
-                <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'HEARTBEAT'</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_srcSystem()</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">type</span> <span style="color: #FF4689">!=</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_TYPE_GCS:</span>
-                    <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'mod'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mode_string_v10(msg)</span>
-                    <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'armed'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">bool</span><span style="color: #F8F8F2">(msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">base_mode</span> <span style="color: #FF4689">&amp;</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MODE_FLAG_SAFETY_ARMED)</span>
-                <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'GLOBAL_POSITION_INT'</span><span style="color: #F8F8F2">:</span>
-                    <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lat'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lon'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">lat</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">1e7</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">lon</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">1e7</span>
-                    <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">relative_alt</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">1000</span>
-                <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'VFR_HUD'</span><span style="color: #F8F8F2">:</span>
-                    <span style="color: #F8F8F2">d</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">update(hava</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">airspeed,</span> <span style="color: #F8F8F2">yer</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">groundspeed,</span> <span style="color: #F8F8F2">gaz</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">throttle,</span> <span style="color: #F8F8F2">dikey</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">climb)</span>
-                <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'MISSION_CURRENT'</span><span style="color: #F8F8F2">:</span>
-                    <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'wp'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">seq</span>
-                <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">tip</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">:</span>
-                    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   &gt;&gt; {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-
-            <span style="color: #F8F8F2">t</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">t0</span>
-            <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'max_irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">max</span><span style="color: #F8F8F2">(o[</span><span style="color: #E6DB74">'max_irtifa'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">])</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #FF4689">not</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_ok'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">&gt;=</span> <span style="color: #AE81FF">0.9</span> <span style="color: #FF4689">*</span> <span style="color: #F8F8F2">irtifa:</span>
-                <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_ok'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_s'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">t</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[OLAY] Kalkış tamam: {</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.1f} m, {</span><span style="color: #F8F8F2">t</span><span style="color: #E6DB74">:.0f} s"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #FF4689">not</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'inis_basladi'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'wp'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">inis_sira:</span>
-                <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'inis_basladi'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #66D9EF">True</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[OLAY] İniş yaklaşması başladı (NAV_LAND aktif)"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #959077"># Yere son 3 m: en büyük alçalma hızını kaydet (climb negatifse alçalıyor)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'inis_basladi'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'temas_s'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">&lt;</span> <span style="color: #AE81FF">3.0</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'max_alcalma'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">max</span><span style="color: #F8F8F2">(o[</span><span style="color: #E6DB74">'max_alcalma'</span><span style="color: #F8F8F2">],</span> <span style="color: #FF4689">-</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'dikey'</span><span style="color: #F8F8F2">])</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'inis_basladi'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'temas_s'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">&lt;</span> <span style="color: #AE81FF">0.5</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'temas_s'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">t</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[OLAY] Yere temas (~{</span><span style="color: #F8F8F2">t</span><span style="color: #E6DB74">:.0f} s)"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_ok'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #FF4689">not</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'armed'</span><span style="color: #F8F8F2">]:</span>
-                <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'disarm'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #66D9EF">True</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[OLAY] Araç disarm oldu – uçuş bitti"</span><span style="color: #F8F8F2">)</span>
-
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">t</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">son</span> <span style="color: #FF4689">&gt;=</span> <span style="color: #AE81FF">1.0</span> <span style="color: #FF4689">or</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'disarm'</span><span style="color: #F8F8F2">]:</span>
-                <span style="color: #F8F8F2">son</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">t</span>
-                <span style="color: #F8F8F2">ileri,</span> <span style="color: #F8F8F2">sag</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">konumdan_piste(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lat'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lon'</span><span style="color: #F8F8F2">])</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[{</span><span style="color: #F8F8F2">t</span><span style="color: #E6DB74">:6.1f}s] {</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'mod'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:&lt;6} {'ARM'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> d[</span><span style="color: #E6DB74">'armed'</span><span style="color: #F8F8F2">] </span><span style="color: #66D9EF">else</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'DIS'} irt={</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:6.1f}m "</span>
-                      <span style="color: #E6DB74">f"hava={</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'hava'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:4.1f} yer={</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'yer'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:4.1f}m/s gaz=%{</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'gaz'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:&lt;3} WP={</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'wp'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">} "</span>
-                      <span style="color: #E6DB74">f"pist(ileri={</span><span style="color: #F8F8F2">ileri</span><span style="color: #E6DB74">:7.1f}, sağ={</span><span style="color: #F8F8F2">sag</span><span style="color: #E6DB74">:6.1f})"</span><span style="color: #F8F8F2">)</span>
-                <span style="color: #F8F8F2">w</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">writerow([</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">t</span><span style="color: #E6DB74">:.1f}"</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'mod'</span><span style="color: #F8F8F2">],</span> <span style="color: #A6E22E">int</span><span style="color: #F8F8F2">(d[</span><span style="color: #E6DB74">'armed'</span><span style="color: #F8F8F2">]),</span> <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.2f}"</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'hava'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.2f}"</span><span style="color: #F8F8F2">,</span>
-                            <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'yer'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.2f}"</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'gaz'</span><span style="color: #F8F8F2">],</span> <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'dikey'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.2f}"</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'wp'</span><span style="color: #F8F8F2">],</span> <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">ileri</span><span style="color: #E6DB74">:.1f}"</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">sag</span><span style="color: #E6DB74">:.1f}"</span><span style="color: #F8F8F2">])</span>
-                <span style="color: #F8F8F2">f</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">flush()</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'disarm'</span><span style="color: #F8F8F2">]:</span>
-                <span style="color: #66D9EF">break</span>
-    <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'son_konum'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">konumdan_piste(home_lat,</span> <span style="color: #F8F8F2">home_lon,</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lat'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'lon'</span><span style="color: #F8F8F2">])</span>
-    <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'son_irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">d[</span><span style="color: #E6DB74">'irtifa'</span><span style="color: #F8F8F2">]</span>
-    <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'sure'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">t0</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">o</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">rapor</span><span style="color: #F8F8F2">(o,</span> <span style="color: #F8F8F2">irtifa):</span>
-    <span style="color: #F8F8F2">ileri,</span> <span style="color: #F8F8F2">sag</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'son_konum'</span><span style="color: #F8F8F2">]</span>
-    <span style="color: #F8F8F2">pist_icinde</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">abs</span><span style="color: #F8F8F2">(ileri)</span> <span style="color: #FF4689">&lt;=</span> <span style="color: #F8F8F2">PIST_UZUNLUK_M</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">2</span> <span style="color: #FF4689">and</span> <span style="color: #A6E22E">abs</span><span style="color: #F8F8F2">(sag)</span> <span style="color: #FF4689">&lt;=</span> <span style="color: #F8F8F2">PIST_GENISLIK_M</span> <span style="color: #FF4689">/</span> <span style="color: #AE81FF">2</span>
-    <span style="color: #F8F8F2">yumusak</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'max_alcalma'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">&lt;=</span> <span style="color: #F8F8F2">SERT_INIS_MS</span>
-    <span style="color: #F8F8F2">inis_ok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'disarm'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'inis_basladi'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">pist_icinde</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'son_irtifa'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">&lt;</span> <span style="color: #AE81FF">2</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">yumusak</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">================ UÇUŞ RAPORU ================"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"Kalkış : {'BAŞARILI'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> o[</span><span style="color: #E6DB74">'kalkis_ok'</span><span style="color: #F8F8F2">] </span><span style="color: #66D9EF">else</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'BAŞARISIZ'}  (hedef {</span><span style="color: #F8F8F2">irtifa</span><span style="color: #E6DB74">:.0f} m, "</span>
-          <span style="color: #E6DB74">f"en yüksek {</span><span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'max_irtifa'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.1f} m"</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f", {</span><span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_s'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.0f} s'de)"</span> <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_s'</span><span style="color: #F8F8F2">]</span> <span style="color: #66D9EF">else</span> <span style="color: #E6DB74">")"</span><span style="color: #F8F8F2">))</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"İniş   : {'BAŞARILI'</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> inis_ok </span><span style="color: #66D9EF">else</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'BAŞARISIZ'}  (pist içinde={</span><span style="color: #F8F8F2">pist_icinde</span><span style="color: #E6DB74">}, "</span>
-          <span style="color: #E6DB74">f"son 3 m'de en büyük alçalma {</span><span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'max_alcalma'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.2f} m/s, sınır {</span><span style="color: #F8F8F2">SERT_INIS_MS</span><span style="color: #E6DB74">} m/s"</span>
-          <span style="color: #E6DB74">f"{''</span><span style="color: #F8F8F2"> </span><span style="color: #66D9EF">if</span><span style="color: #F8F8F2"> yumusak </span><span style="color: #66D9EF">else</span><span style="color: #F8F8F2"> </span><span style="color: #E6DB74">' -&gt; SERT İNİŞ'})"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"Duruş  : pist ekseninde {</span><span style="color: #F8F8F2">ileri</span><span style="color: #E6DB74">:+.1f} m ileri, {</span><span style="color: #F8F8F2">sag</span><span style="color: #E6DB74">:+.1f} m sağ "</span>
-          <span style="color: #E6DB74">f"(iniş noktasından {</span><span style="color: #F8F8F2">ileri </span><span style="color: #FF4689">-</span><span style="color: #F8F8F2"> INIS_NOKTASI[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:+.1f} m ileride)"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"Süre   : {</span><span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'sure'</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.0f} s"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"============================================="</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">o[</span><span style="color: #E6DB74">'kalkis_ok'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">inis_ok</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">():</span>
-    <span style="color: #F8F8F2">ap</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">argparse</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">ArgumentParser()</span>
-    <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">add_argument(</span><span style="color: #E6DB74">'--baglanti'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">default</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'udpin:127.0.0.1:14551'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">add_argument(</span><span style="color: #E6DB74">'--irtifa'</span><span style="color: #F8F8F2">,</span> <span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #A6E22E">float</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">default</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">50.0</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">kok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">abspath(os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">join(os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">dirname(os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">abspath(__file__)),</span> <span style="color: #E6DB74">'..'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'..'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'..'</span><span style="color: #F8F8F2">))</span>
-    <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">add_argument(</span><span style="color: #E6DB74">'--log-dizini'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">default</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">join(kok,</span> <span style="color: #E6DB74">'loglar'</span><span style="color: #F8F8F2">))</span>
-    <span style="color: #F8F8F2">args</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">parse_args()</span>
-
-    <span style="color: #F8F8F2">os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">makedirs(args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">log_dizini,</span> <span style="color: #F8F8F2">exist_ok</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">csv_yolu</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">os</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">path</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">join(args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">log_dizini,</span> <span style="color: #F8F8F2">datetime</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">now()</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">strftime(</span><span style="color: #E6DB74">'ucus_%Y%m%d_%H%M%S.csv'</span><span style="color: #F8F8F2">))</span>
-
-    <span style="color: #F8F8F2">m</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">baglan(args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">baglanti)</span>
-    <span style="color: #F8F8F2">ucusa_hazir_bekle(m)</span>
-    <span style="color: #F8F8F2">home</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">home_al(m)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[HOME] {</span><span style="color: #F8F8F2">home[</span><span style="color: #AE81FF">0</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.7f}, {</span><span style="color: #F8F8F2">home[</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">]</span><span style="color: #E6DB74">:.7f}"</span><span style="color: #F8F8F2">)</span>
-
-    <span style="color: #F8F8F2">ogeler</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">gorev_olustur(</span><span style="color: #FF4689">*</span><span style="color: #F8F8F2">home,</span> <span style="color: #F8F8F2">args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">irtifa)</span>
-    <span style="color: #F8F8F2">gorev_yukle(m,</span> <span style="color: #F8F8F2">ogeler)</span>
-    <span style="color: #F8F8F2">inis_sira</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">next</span><span style="color: #F8F8F2">(i</span> <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">i,</span> <span style="color: #F8F8F2">g</span> <span style="color: #FF4689">in</span> <span style="color: #A6E22E">enumerate</span><span style="color: #F8F8F2">(ogeler)</span> <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">g[</span><span style="color: #E6DB74">'komut'</span><span style="color: #F8F8F2">]</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_NAV_LAND)</span>
-
-    <span style="color: #959077"># Arm'dan önce MANUAL (arm anında beklenmedik gaz olmasın), sonra AUTO -&gt; NAV_TAKEOFF başlar</span>
-    <span style="color: #F8F8F2">mod_ayarla(m,</span> <span style="color: #E6DB74">'MANUAL'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">arm_et(m)</span>
-    <span style="color: #F8F8F2">mod_ayarla(m,</span> <span style="color: #E6DB74">'AUTO'</span><span style="color: #F8F8F2">)</span>
-
-    <span style="color: #66D9EF">try</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #F8F8F2">o</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ucusu_izle(m,</span> <span style="color: #F8F8F2">home,</span> <span style="color: #F8F8F2">args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">irtifa,</span> <span style="color: #F8F8F2">inis_sira,</span> <span style="color: #F8F8F2">csv_yolu)</span>
-    <span style="color: #66D9EF">except</span> <span style="color: #A6E22E">KeyboardInterrupt</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"</span><span style="color: #AE81FF">\n</span><span style="color: #E6DB74">[İPTAL] Betik durdu ama uçak AUTO'da uçmaya devam ediyor. QGC'den RTL verebilirsin."</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #F8F8F2">sys</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">exit(</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-
-    <span style="color: #F8F8F2">basarili</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">rapor(o,</span> <span style="color: #F8F8F2">args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">irtifa)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"Telemetri CSV: {</span><span style="color: #F8F8F2">csv_yolu</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">sys</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">exit(</span><span style="color: #AE81FF">0</span> <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">basarili</span> <span style="color: #66D9EF">else</span> <span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">__name__</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'__main__'</span><span style="color: #F8F8F2">:</span>
-    <span style="color: #F8F8F2">main()</span>
-</pre></div>
-</div></details>
-<p><a href="uygulama/kalkis_inis.py"><code>uygulama/kalkis_inis.py</code></a></p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>./sim.sh
-venv/bin/python<span style="color: #F8F8F2"> </span>dersler/07_otonom_kalkis_inis/uygulama/kalkis_inis.py<span style="color: #F8F8F2"> </span>--irtifa<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">50</span>
-<span style="color: #959077"># telemetri: loglar/ucus_YYYYMMDD_HHMMSS.csv</span>
-./sim.sh<span style="color: #F8F8F2"> </span>stop
-</code></pre></div>
-
-<p>Tebrikler: Gazebo'da bir dünyadan başlayıp kendi yazdığın kodla otonom kalkış ve iniş yaptın.
+<p>Tebrikler: Gazebo'da bir dünyadan başlayıp otonom kalkış ve iniş yapan kodun mantığını çözdün.
 Buradan sonra: <a href="https://github.com/yusufmervan19/Golden-Hawks-UAV">Golden-Hawks-UAV</a> projesindeki
-kamikaze görevi, YKİ (yer kontrol istasyonu) ve kamera işleri.</p>
-<div class="alt-nav"><a href="../06_gorev_yukleme/ANLATIM.html">← Ders 6 – Görev (waypoint) yükleme</a><a href="../../BASLA.html">Ana sayfa ⌂</a></div>
+kamikaze görevi ve yer kontrol istasyonu.</p>
+
+<div class="alt-nav"><a href="../06_gorev_yukleme/ANLATIM.html">← Ders 6 – Görev yükleme</a><a href="../../BASLA.html">Ana sayfa ⌂</a></div>
 </main>
 </body>
 </html>

@@ -3,317 +3,127 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ders 1 – Gazebo&#x27;yu tanıma</title>
-<style>
-:root { --mavi:#1f5fa8; --acik:#eef4fb; --kenar:#d0d7de; --yazi:#1f2328; --gri:#57606a; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: -apple-system, "Segoe UI", Ubuntu, Roboto, sans-serif; color:var(--yazi);
-       line-height:1.65; font-size:17px; background:#f6f8fa; }
-nav { position:sticky; top:0; z-index:10; background:var(--mavi); padding:10px 24px; display:flex;
-      gap:18px; align-items:center; flex-wrap:wrap; box-shadow:0 1px 4px rgba(0,0,0,.2); }
-nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; opacity:.92; }
-nav a:hover { opacity:1; text-decoration:underline; }
-nav .bosluk { flex:1; }
-main { max-width:960px; margin:24px auto 60px; background:#fff; padding:36px 48px;
-       border:1px solid var(--kenar); border-radius:10px; }
-h1 { color:var(--mavi); border-bottom:3px solid var(--mavi); padding-bottom:10px; margin-top:0; }
-h2 { margin-top:2.2em; padding-bottom:6px; border-bottom:1px solid var(--kenar); }
-h2[id^="uygulama"] { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:10px 14px; color:#1b5e20; }
-h2[id^="denemeler"] { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; color:#8a5a00; }
-h2[id^="cozum"] { background:var(--acik); border:1px solid #b6cfee; border-radius:8px; padding:10px 14px; color:var(--mavi); }
-h3 { margin-top:1.6em; }
-a { color:var(--mavi); }
-code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size:.88em; background:#eff1f3;
-       padding:.15em .4em; border-radius:4px; }
-pre { background:#1e2430; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto;
-      line-height:1.45; font-size:14px; }
-pre code { background:none; padding:0; color:inherit; font-size:inherit; }
-.codehilite { border-radius:8px; margin:1em 0; }
-.codehilite pre { margin:0; }
-table { border-collapse:collapse; margin:1em 0; width:100%; font-size:15px; display:block; overflow-x:auto; }
-th, td { border:1px solid var(--kenar); padding:7px 11px; text-align:left; vertical-align:top; }
-th { background:var(--acik); }
-tr:nth-child(even) td { background:#fafbfc; }
-blockquote { margin:1em 0; padding:10px 16px; background:#fff4e5; border-left:5px solid #f0a020;
-             border-radius:0 8px 8px 0; color:#4a3a1a; }
-blockquote p { margin:.3em 0; }
-hr { border:none; border-top:1px dashed var(--kenar); margin:2.5em 0; }
-details { border:1px solid #b6cfee; border-radius:8px; margin:1em 0; background:var(--acik); }
-details summary { cursor:pointer; padding:10px 14px; font-weight:600; color:var(--mavi); }
-details[open] summary { border-bottom:1px solid #b6cfee; }
-details .icerik { padding:0 14px 6px; background:#fff; border-radius:0 0 8px 8px; }
-.ipucu { color:var(--gri); font-size:15px; }
-.alt-nav { display:flex; justify-content:space-between; margin-top:3em; padding-top:1em;
-           border-top:1px solid var(--kenar); font-weight:600; }
-@media (max-width:700px) { main { padding:20px 16px; margin:0; border-radius:0; } }
-</style>
+<title>Ders 1 – Gazebo'yu tanıma</title>
+<link rel="stylesheet" href="../../stil.css">
 </head>
 <body>
-<nav><a href="../../BASLA.html">⌂ Ana sayfa</a> <a href="../01_gazebo_tanisma/ANLATIM.html" style="text-decoration:underline" title="Ders 1 – Gazebo&#x27;yu tanıma">Ders 1</a> <a href="../02_ardupilot_sitl/ANLATIM.html" title="Ders 2 – ArduPilot SITL ve MAVProxy">Ders 2</a> <a href="../03_pymavlink_telemetri/ANLATIM.html" title="Ders 3 – Python ile araca bağlanmak (pymavlink) ve telemetri okumak">Ders 3</a> <a href="../04_arm_mod_parametre/ANLATIM.html" title="Ders 4 – Hazırlık, parametre, mod ve arm">Ders 4</a> <a href="../05_ilk_kalkis/ANLATIM.html" title="Ders 5 – İlk otonom kalkış (TAKEOFF modu)">Ders 5</a> <a href="../06_gorev_yukleme/ANLATIM.html" title="Ders 6 – Görev (waypoint) yükleme">Ders 6</a> <a href="../07_otonom_kalkis_inis/ANLATIM.html" title="Ders 7 – Otonom kalkış ve iniş (final)">Ders 7</a></nav>
+<nav>
+  <a href="../../BASLA.html">⌂ Ana sayfa</a>
+  <a href="../01_gazebo_tanisma/ANLATIM.html" class="aktif">Ders 1</a>
+  <a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2</a>
+  <a href="../03_pymavlink_telemetri/ANLATIM.html">Ders 3</a>
+  <a href="../04_arm_mod_parametre/ANLATIM.html">Ders 4</a>
+  <a href="../05_ilk_kalkis/ANLATIM.html">Ders 5</a>
+  <a href="../06_gorev_yukleme/ANLATIM.html">Ders 6</a>
+  <a href="../07_otonom_kalkis_inis/ANLATIM.html">Ders 7</a>
+</nav>
 <main>
-<h1 id="ders-1-gazebo-yu-tanima">Ders 1 – Gazebo'yu tanıma</h1>
-<p><strong>Hedef:</strong> Gazebo'nun ne olduğunu, bir "dünya"nın nasıl tarif edildiğini (SDF) ve çalışan bir
-simülasyona komut satırından nasıl bakıldığını öğrenmek. Dersin sonunda kendi dünyanı yazıp
-çalıştıracaksın.</p>
-<p><strong>Süre:</strong> ~1 saat  <strong>Ön koşul:</strong> Kurulum bitti (ana README), <code>gz sim --versions</code> 8.x yazıyor.</p>
-<hr>
-<h2 id="1-gazebo-nedir-biz-ne-icin-kullaniyoruz">1. Gazebo nedir, biz ne için kullanıyoruz?</h2>
-<p>Gazebo bir <strong>fizik simülatörü</strong>. Bir dünyayı (zemin, ışık, nesneler, robotlar) belleğinde tutar ve
-her adımda (bizim ayarımızda 1 ms) fizik kurallarını uygular: yerçekimi, çarpışma, sürtünme, motor
-itkisi, kanat kaldırma kuvveti...</p>
-<p>Biz Gazebo'yu <strong>uçağın gövdesi ve havası</strong> olarak kullanıyoruz. Uçağın beyni (otopilot) ise ArduPilot.
-İkisi şöyle konuşur (Ders 2'de ayrıntısı var):</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code> ArduPilot SITL  ── servo/motor komutları ──&gt;  Gazebo (Mini Talon modeli)
-  (otopilot)     &lt;── IMU, GPS, konum, hız ───    (fizik)
-</code></pre></div>
+<h1>Ders 1 – Gazebo'yu tanıma</h1>
+
+<div class="ozet"><b>Bu derste öğreneceklerin:</b>
+<ul>
+  <li>Gazebo nedir, bizim projede ne işe yarar</li>
+  <li>Gazebo'yu açmak ve içinde gezinmek</li>
+  <li>Bir "dünya" nelerden oluşur (kod yazmadan, mantığını okuyarak)</li>
+</ul></div>
+
+<h2>Gazebo nedir?</h2>
+<p>Gazebo bir <b>fizik simülatörü</b>. İçinde bir dünya var: zemin, güneş, nesneler, robotlar. Her an
+yerçekimini, çarpışmaları ve kuvvetleri hesaplar. Bir topu havaya koyarsan düşer, uçağın motoru
+dönerse uçak hızlanır.</p>
+<p>Bizim projede Gazebo, <b>uçağın gövdesi ve havası</b>. Uçağı uçuran beyin (ArduPilot) ise ayrı bir
+program; Ders 2'de ona geçeceğiz.</p>
 
 <p>Gazebo iki parçadan oluşur:</p>
 <table>
-<thead>
-<tr>
-<th>Parça</th>
-<th>Komut</th>
-<th>Görevi</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Sunucu</strong> (server)</td>
-<td><code>gz sim -s</code></td>
-<td>Fiziği hesaplar. Ekran yok. Asıl iş burada.</td>
-</tr>
-<tr>
-<td><strong>Arayüz</strong> (GUI)</td>
-<td><code>gz sim -g</code></td>
-<td>Sunucudaki dünyayı çizer, fareyle gezersin.</td>
-</tr>
-</tbody>
+<tr><th>Parça</th><th>Ne yapar</th></tr>
+<tr><td><b>Sunucu</b></td><td>Fiziği hesaplar. Penceresi yok, asıl iş burada döner.</td></tr>
+<tr><td><b>Arayüz</b></td><td>Sunucudaki dünyayı ekrana çizer, fareyle gezersin.</td></tr>
 </table>
-<p><code>gz sim dunya.sdf</code> ikisini birlikte açar. <strong>macOS'ta bu çalışmaz:</strong> sunucuyu ve arayüzü iki ayrı
-terminalde açman gerekir (<code>-s</code> ve <code>-g</code>). Ubuntu'da ikisi de olur.</p>
-<p>Yararlı bayraklar: <code>-r</code> (açılır açılmaz çalıştır, yoksa duraklatılmış başlar), <code>-v 4</code> (ayrıntılı log).</p>
-<h2 id="2-dunya-dosyasi-sdf">2. Dünya dosyası: SDF</h2>
-<p>Gazebo dünyaları <strong>SDF</strong> (Simulation Description Format) adlı XML dosyalarıyla tarif edilir.
-İskelet şöyledir:</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #FF4689">&lt;sdf</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">version=</span><span style="color: #E6DB74">"1.9"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">  </span><span style="color: #FF4689">&lt;world</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"dunyanin_adi"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;physics&gt;</span>...<span style="color: #FF4689">&lt;/physics&gt;</span><span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- adım süresi, hız --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;plugin&gt;</span>...<span style="color: #FF4689">&lt;/plugin&gt;</span><span style="color: #F8F8F2">      </span><span style="color: #959077">&lt;!-- dünya sistemleri: fizik, sahne yayını, kullanıcı komutları --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;light&gt;</span>...<span style="color: #FF4689">&lt;/light&gt;</span><span style="color: #F8F8F2">        </span><span style="color: #959077">&lt;!-- güneş --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;model</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"..."</span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2">        </span><span style="color: #959077">&lt;!-- her nesne bir model --&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;static&gt;</span>true<span style="color: #FF4689">&lt;/static&gt;</span><span style="color: #F8F8F2">   </span><span style="color: #959077">&lt;!-- hareket etmez (zemin, pist, bina) --&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;pose&gt;</span>x<span style="color: #F8F8F2"> </span>y<span style="color: #F8F8F2"> </span>z<span style="color: #F8F8F2"> </span>roll<span style="color: #F8F8F2"> </span>pitch<span style="color: #F8F8F2"> </span>yaw<span style="color: #FF4689">&lt;/pose&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;link</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"link"</span><span style="color: #FF4689">&gt;</span><span style="color: #F8F8F2">      </span><span style="color: #959077">&lt;!-- modelin katı parçası --&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;inertial&gt;</span>...<span style="color: #FF4689">&lt;/inertial&gt;</span><span style="color: #F8F8F2">     </span><span style="color: #959077">&lt;!-- kütle ve eylemsizlik (dinamik nesnede şart) --&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;collision&gt;</span>...<span style="color: #FF4689">&lt;/collision&gt;</span><span style="color: #F8F8F2">   </span><span style="color: #959077">&lt;!-- fiziğin gördüğü şekil --&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;visual&gt;</span>...<span style="color: #FF4689">&lt;/visual&gt;</span><span style="color: #F8F8F2">         </span><span style="color: #959077">&lt;!-- ekranda görünen şekil --&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;/link&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/model&gt;</span>
-<span style="color: #F8F8F2">  </span><span style="color: #FF4689">&lt;/world&gt;</span>
-<span style="color: #FF4689">&lt;/sdf&gt;</span>
-</code></pre></div>
+<p>Arayüzü kapatsan bile simülasyon sunucuda devam eder. <code>./sim.sh headless</code> tam olarak bunu yapar.</p>
 
-<p>Önemli noktalar:</p>
+<h2>Bir dünya nelerden oluşur?</h2>
+<p>Gazebo dünyaları <code>.sdf</code> uzantılı metin dosyalarıyla anlatılır. İçi iç içe kutular gibidir:</p>
+<pre>
+dünya (world)
+ ├── fizik ayarı         <span class="yorum">her adımda kaç ms ilerlensin</span>
+ ├── güneş (light)
+ ├── zemin (model)       <span class="yorum">sabit: hiç hareket etmez</span>
+ ├── pist (model)        <span class="yorum">sabit</span>
+ └── uçak (model)        <span class="yorum">hareketli: fizik onu itip çeker</span>
+      └── parça (link)
+           ├── görünüş (visual)    <span class="yorum">ekranda ne çizilir</span>
+           ├── çarpışma (collision) <span class="yorum">fizik neye çarptığını buradan bilir</span>
+           └── kütle (inertial)     <span class="yorum">ne kadar ağır, ne kadar kolay döner</span>
+</pre>
+<p>Bilmen gereken üç fikir:</p>
 <ul>
-<li><strong>Koordinatlar:</strong> Gazebo'da <code>x = doğu</code>, <code>y = kuzey</code>, <code>z = yukarı</code> (ENU). Açılar radyan.
-  Dikkat: ArduPilot ise NED kullanır (kuzey, doğu, <strong>aşağı</strong>). Ders 6'da bu farkı göreceksin.</li>
-<li><strong>collision ve visual ayrıdır.</strong> Fizik sadece collision'a bakar. Görünüşü güzel ama collision'ı
-  olmayan bir pist, uçağın içinden düşmesine yol açar.</li>
-<li><strong>static</strong> olmayan her modelin <code>&lt;inertial&gt;</code> (kütle + eylemsizlik) değeri olmalı, yoksa fizik saçmalar.</li>
-<li>Modeller dosyaya gömülebilir (bizim yaptığımız gibi) veya <code>&lt;include&gt;&lt;uri&gt;model://ad&lt;/uri&gt;&lt;/include&gt;</code>
-  ile başka klasörden çağrılabilir. Mini Talon uçağı böyle çağrılıyor.</li>
+  <li><b>Görünüş ile çarpışma ayrıdır.</b> Ekranda pist görünse de çarpışması yoksa, uçak içinden düşer.</li>
+  <li><b>Sabit (static) ve hareketli nesneler var.</b> Zemin ve pist sabit; uçak ve top hareketli. Hareketli
+    nesnenin kütlesi olmak zorunda.</li>
+  <li><b>Yönler:</b> Gazebo'da <code>x = doğu</code>, <code>y = kuzey</code>, <code>z = yukarı</code>.
+    Bizim pist kuzeye bakıyor.</li>
 </ul>
-<h2 id="3-calisan-simulasyona-komut-satirindan-bakmak">3. Çalışan simülasyona komut satırından bakmak</h2>
-<p>Gazebo'nun içindeki her şey <strong>topic</strong> (konu, sürekli yayın) ve <strong>service</strong> (soru-cevap) üzerinden
-konuşur. GUI de sunucuyla bunlarla konuşur. Biz de aynısını yapabiliriz:</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>gz<span style="color: #F8F8F2"> </span>topic<span style="color: #F8F8F2"> </span>-l<span style="color: #F8F8F2">                                  </span><span style="color: #959077"># tüm topic'leri listele</span>
-gz<span style="color: #F8F8F2"> </span>topic<span style="color: #F8F8F2"> </span>-e<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>/clock<span style="color: #F8F8F2"> </span>-n<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">                   </span><span style="color: #959077"># simülasyon saatini bir kez yazdır</span>
-gz<span style="color: #F8F8F2"> </span>topic<span style="color: #F8F8F2"> </span>-e<span style="color: #F8F8F2"> </span>-t<span style="color: #F8F8F2"> </span>/world/ilk_dunya/stats<span style="color: #F8F8F2"> </span>-n<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">   </span><span style="color: #959077"># gerçek zaman oranı (RTF) dahil istatistik</span>
-gz<span style="color: #F8F8F2"> </span>model<span style="color: #F8F8F2"> </span>--list<span style="color: #F8F8F2">                              </span><span style="color: #959077"># dünyadaki modeller</span>
-gz<span style="color: #F8F8F2"> </span>model<span style="color: #F8F8F2"> </span>-m<span style="color: #F8F8F2"> </span>kure<span style="color: #F8F8F2"> </span>-p<span style="color: #F8F8F2">                          </span><span style="color: #959077"># 'kure' modelinin konumu (pose)</span>
-gz<span style="color: #F8F8F2"> </span>service<span style="color: #F8F8F2"> </span>-l<span style="color: #F8F8F2">                                </span><span style="color: #959077"># tüm servisler</span>
-</code></pre></div>
+<p>Uçak modelinin içinde bir de <b>eklenti</b> (plugin) var: <code>ArduPilotPlugin</code>. Bu eklenti uçağı
+ArduPilot'a bağlıyor: ArduPilot'tan "motoru şu hızda çevir, kanadı şu kadar oynat" emirlerini alıp
+uygular, uçağın hızını ve konumunu da geri yollar.</p>
 
-<p><strong>RTF (Real Time Factor):</strong> simülasyon saatinin gerçek saate oranı. 1.0 = gerçek zamanlı,
-0.5 = yarı hızda. Bilgisayar yetişemezse düşer. ArduPilot ile birlikte çalışırken RTF düşük olsa da
-uçuş bozulmaz, sadece yavaşlar (ArduPilot Gazebo'yu "lockstep" ile bekler).</p>
-<p>Bir servisle modeli taşımak (ışınlamak):</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>gz<span style="color: #F8F8F2"> </span>service<span style="color: #F8F8F2"> </span>-s<span style="color: #F8F8F2"> </span>/world/ilk_dunya/set_pose<span style="color: #F8F8F2"> </span>--reqtype<span style="color: #F8F8F2"> </span>gz.msgs.Pose<span style="color: #F8F8F2"> </span>--reptype<span style="color: #F8F8F2"> </span>gz.msgs.Boolean<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">\</span>
-<span style="color: #F8F8F2">  </span>--timeout<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2000</span><span style="color: #F8F8F2"> </span>--req<span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'name: "kure", position: {x: 0, y: 10, z: 30}'</span>
-</code></pre></div>
+<h2>Gazebo arayüzünde gezinmek</h2>
+<table>
+<tr><th>Ne</th><th>Nasıl</th></tr>
+<tr><td>Döndür</td><td>Sol tık + sürükle</td></tr>
+<tr><td>Yakınlaş / uzaklaş</td><td>Fare tekerleği veya sağ tık + sürükle</td></tr>
+<tr><td>Kaydır</td><td>Orta tık (tekerlek basılı) + sürükle</td></tr>
+<tr><td>Başlat / duraklat</td><td>Sol alttaki ▶ / ⏸ düğmesi</td></tr>
+<tr><td>Nesne listesi</td><td>Sağdaki <b>Entity Tree</b>: dünyadaki her model</td></tr>
+<tr><td>Bir nesnenin bilgisi</td><td>Nesneye tıkla, sağda <b>Component Inspector</b>'da konumu, kütlesi görünür</td></tr>
+<tr><td>Kameraya kilitle</td><td>Entity Tree'de modele sağ tık → <b>Follow</b></td></tr>
+<tr><td>Hız oranı (RTF)</td><td>Sağ altta. 100% = gerçek zaman. Bilgisayar yetişemezse düşer; uçuş bozulmaz, yavaşlar</td></tr>
+</table>
 
-<p>Simülasyonu duraklatmak / devam ettirmek:</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>gz<span style="color: #F8F8F2"> </span>service<span style="color: #F8F8F2"> </span>-s<span style="color: #F8F8F2"> </span>/world/ilk_dunya/control<span style="color: #F8F8F2"> </span>--reqtype<span style="color: #F8F8F2"> </span>gz.msgs.WorldControl<span style="color: #F8F8F2"> </span>--reptype<span style="color: #F8F8F2"> </span>gz.msgs.Boolean<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">\</span>
-<span style="color: #F8F8F2">  </span>--timeout<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">2000</span><span style="color: #F8F8F2"> </span>--req<span style="color: #F8F8F2"> </span><span style="color: #E6DB74">'pause: true'</span><span style="color: #F8F8F2">      </span><span style="color: #959077"># devam: 'pause: false'</span>
-</code></pre></div>
+<h2>Gazebo'yu açmak</h2>
+<pre><span class="yorum"># depo klasöründe, HER terminalde önce ortam ayarlarını yükle</span>
+source ortam.sh
 
-<h2 id="4-hazir-ornekle-isinma">4. Hazır örnekle ısınma</h2>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #A6E22E">source</span><span style="color: #F8F8F2"> </span>ortam.sh
-<span style="color: #959077"># Ubuntu:</span>
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>shapes.sdf
-<span style="color: #959077"># macOS (iki terminal):</span>
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-s<span style="color: #F8F8F2"> </span>shapes.sdf<span style="color: #F8F8F2">          </span><span style="color: #959077"># terminal 1</span>
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-g<span style="color: #F8F8F2">                     </span><span style="color: #959077"># terminal 2</span>
-</code></pre></div>
+<span class="yorum"># Ubuntu: tek komut</span>
+gz sim ilk_dunya.sdf
 
-<p>Arayüzde: sol üstteki ▶ ile başlat. Sağdaki <strong>Entity Tree</strong>'de modelleri gör. Bir modele tıkla,
-<strong>Component Inspector</strong>'da konumunu ve özelliklerini gör. Fareyle: sol tık sürükle = döndür,
-sağ tık sürükle = yakınlaş, orta tık = kaydır.</p>
-<p>Sonra projemizin pist dünyasını aç (uçak Mini Talon burada):</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-s<span style="color: #F8F8F2"> </span>-r<span style="color: #F8F8F2"> </span>vtail_runway.sdf<span style="color: #F8F8F2">      </span><span style="color: #959077"># (Ubuntu'da -s'siz de olur)</span>
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-g
-</code></pre></div>
+<span class="yorum"># macOS: iki ayrı terminal (macOS'ta arayüz ayrı açılmak zorunda)</span>
+gz sim -s ilk_dunya.sdf      <span class="yorum"># terminal 1: sunucu</span>
+gz sim -g                    <span class="yorum"># terminal 2: arayüz</span></pre>
+<p>Bu derste sana hazır bir dünya veriyoruz: <a href="uygulama/ilk_dunya.sdf"><code>uygulama/ilk_dunya.sdf</code></a>.
+İçinde yeşil zemin, gri bir pist, 10 m yükseklikte kırmızı bir top ve pistin üzerinde mavi bir kutu var.
+Dosyayı bir editörde aç: her bölümün üstünde ne olduğunu anlatan açıklama yazıyor.</p>
 
-<p>Uçak pistte duruyor ama kımıldamıyor: otopilotu (ArduPilot) henüz bağlamadık. Ders 2'nin konusu.
-<code>kaynaklar/SITL_Models/Gazebo/models/mini_talon_vtail/model.sdf</code> dosyasını aç ve
-<code>ArduPilotPlugin</code> bölümüne bak: hangi eklem (joint) hangi servo kanalına bağlı, orada yazıyor.</p>
-<hr>
-<h2 id="uygulama-kendi-dunyani-yaz">UYGULAMA – Kendi dünyanı yaz</h2>
-<p><code>ilk_dunya.sdf</code> adında bir dünya dosyası yaz. İçinde şunlar olsun:</p>
+<div class="kutu uygulama">
+<h2>Uygulama</h2>
 <ol>
-<li>Dünya adı <code>ilk_dunya</code>, 1 ms fizik adımı, <code>Physics</code>, <code>UserCommands</code>, <code>SceneBroadcaster</code> sistemleri</li>
-<li>Bir güneş (directional light) ve sonsuz bir zemin düzlemi (yeşil)</li>
-<li><strong>Pist:</strong> 200 m uzun, 20 m geniş, 0.1 m kalın, gri, sabit (static) bir kutu. <strong>Kuzey-güney
-   yönünde</strong> uzansın (ipucu: kutunun uzun kenarı x'te; yaw ile döndür)</li>
-<li><strong>Düşen küre:</strong> 0.5 m yarıçaplı, 1 kg, kırmızı. Pistin üzerinde 10 m yükseklikten başlasın</li>
-<li><strong>Kutu:</strong> 1 m'lik, 2 kg, mavi küp, pistin üzerinde dursun</li>
+  <li><b>Hazır örnek:</b> <code>gz sim shapes.sdf</code> (macOS'ta <code>-s</code> + <code>-g</code>) ile Gazebo'nun
+    kendi örneğini aç. ▶'ye bas. Fareyle etrafı gez, bir şekle tıkla, Component Inspector'da konumuna bak.</li>
+  <li><b>Bizim dünya:</b> <code>ilk_dunya.sdf</code>'i aç ve ▶'ye bas. Kırmızı top düşüp pistin üzerinde durmalı.</li>
+  <li>Topa tıkla, yüksekliğine (z) bak. ~0.6 m olmalı. Neden 0? İpucu: pistin kalınlığı 0.1 m, topun yarıçapı 0.5 m.</li>
+  <li><code>ilk_dunya.sdf</code> dosyasında <code>pist</code>, <code>kure</code>, <code>kutu</code> modellerini bul.
+    Hangileri <code>static</code>? Hangilerinin <code>mass</code> (kütle) değeri var? Neden?</li>
+  <li><b>Asıl uçuş dünyası:</b> sunucuyu kapat (Ctrl+C) ve <code>gz sim -s -r vtail_runway.sdf</code> + <code>gz sim -g</code>
+    ile pist dünyasını aç. Mini Talon uçağını bul, Entity Tree'de <code>mini_talon_vtail</code>'e sağ tık → Follow.
+    Uçak duruyor, çünkü henüz beyni (ArduPilot) yok.</li>
 </ol>
-<p>Sonra:</p>
-<ul>
-<li>Dünyayı <code>-r</code> ile aç. Küre düşüp pistin üzerinde durmalı.</li>
-<li><code>gz model -m kure -p</code> ile kürenin son yüksekliğini oku. <strong>Kaç çıkmalı? Neden?</strong> (ipucu: pistin
-  kalınlığı ve kürenin yarıçapı)</li>
-<li><code>set_pose</code> servisiyle küreyi 30 m'ye ışınla ve tekrar düşüşünü izle.</li>
-</ul>
-<p><strong>Beklenen sonuç:</strong> küre ~0.6 m'de durur (pistin üst yüzü 0.1 m + yarıçap 0.5 m).</p>
-<h2 id="denemeler">DENEMELER</h2>
-<p>Her denemeden önce ne olacağını tahmin et, sonra dene.</p>
+</div>
+
+<div class="kutu deneme">
+<h2>Denemeler</h2>
 <ol>
-<li><code>&lt;gravity&gt;0 0 -1.62&lt;/gravity&gt;</code> yap (Ay). Küre kaç saniyede düşüyor? Dünya'dakiyle karşılaştır.
-   (Serbest düşüş: t = √(2h/g))</li>
-<li>Kürenin <code>&lt;collision&gt;</code> bloğunu sil, <code>&lt;visual&gt;</code> kalsın. Ne oldu? Uçak modellerinde bunun karşılığı ne olurdu?</li>
-<li>Pistin <code>&lt;static&gt;true&lt;/static&gt;</code> satırını sil (ve inertial ekleme). Ne oldu?</li>
-<li><code>max_step_size</code>'ı 0.01 yap. RTF ve düşüş nasıl değişti? Uçak simülasyonunda neden küçük adım isteriz?</li>
-<li>GUI'de <strong>Plugins (⋮) &gt; Resource Spawner</strong> ile Fuel'den hazır bir model ekle (ör. bir ağaç).</li>
-<li>Kürenin <code>&lt;pose&gt;</code>'una <code>0 10 10 0 0 0</code> yerine <code>5 10 10 0 0 0</code> yaz ve <code>y</code> ile <code>x</code>'in hangi yön
-   olduğunu GUI'de doğrula (pist kuzeye bakıyor).</li>
+  <li><code>ilk_dunya.sdf</code>'de <code>&lt;gravity&gt;0 0 -9.8&lt;/gravity&gt;</code> satırını <code>-1.62</code> yap (Ay'ın yerçekimi),
+    kaydet ve dünyayı yeniden aç. Top daha yavaş mı düşüyor?</li>
+  <li>Topun <code>&lt;collision&gt;</code> bloğunu sil (görünüş kalsın). Top ne yaptı? Bir uçakta bu ne demek olurdu?</li>
+  <li>Simülasyon çalışırken başka bir terminalde aşağıdaki komutu çalıştır. Top 30 m yükseğe ışınlanır, sonra yine düşer:
+<pre>gz service -s /world/ilk_dunya/set_pose --reqtype gz.msgs.Pose --reptype gz.msgs.Boolean \
+  --timeout 2000 --req 'name: "kure", position: {x: 0, y: 10, z: 30}'</pre>
+    Arayüzün yaptığı her şey (duraklat, taşı, ekle) aslında böyle komutlarla oluyor.</li>
 </ol>
-<h2 id="cozum">Çözüm</h2>
-<details><summary>Çözümü göster: <code>uygulama/ilk_dunya.sdf</code> (105 satır)</summary><div class="icerik"><p class="ipucu">Önce kendin yazmayı dene. Dosyanın kendisi: <a href="uygulama/ilk_dunya.sdf">uygulama/ilk_dunya.sdf</a></p><div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><span style="color: #959077">&lt;?xml version="1.0" ?&gt;</span>
-<span style="color: #959077">&lt;!--</span>
-<span style="color: #959077">  Ders 1 – Uygulama çözümü: ilk Gazebo dünyası</span>
-<span style="color: #959077">  Çalıştır:</span>
-<span style="color: #959077">    Ubuntu : gz sim -r ilk_dunya.sdf</span>
-<span style="color: #959077">    macOS  : gz sim -s -r ilk_dunya.sdf   (bir terminal)   +   gz sim -g   (ikinci terminal)</span>
-<span style="color: #959077">  (ortam.sh source edildiyse bu klasörde olmana gerek yok: Gazebo dosyayı GZ_SIM_RESOURCE_PATH'te bulur)</span>
-<span style="color: #959077">--&gt;</span>
-<span style="color: #FF4689">&lt;sdf</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">version=</span><span style="color: #E6DB74">"1.9"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">  </span><span style="color: #FF4689">&lt;world</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"ilk_dunya"</span><span style="color: #FF4689">&gt;</span>
+</div>
 
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Fizik: 1 ms adım, gerçek zaman hızında (real_time_factor 1) --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;physics</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"1ms"</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">type=</span><span style="color: #E6DB74">"ignored"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;max_step_size&gt;</span>0.001<span style="color: #FF4689">&lt;/max_step_size&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;real_time_factor&gt;</span>1.0<span style="color: #FF4689">&lt;/real_time_factor&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/physics&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Dünya "sistemleri" (eklentiler). Bunlar olmadan dünya fizik çalıştırmaz, GUI'ye görüntü gitmez. --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;plugin</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">filename=</span><span style="color: #E6DB74">"gz-sim-physics-system"</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gz::sim::systems::Physics"</span><span style="color: #FF4689">/&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;plugin</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">filename=</span><span style="color: #E6DB74">"gz-sim-user-commands-system"</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gz::sim::systems::UserCommands"</span><span style="color: #FF4689">/&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;plugin</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">filename=</span><span style="color: #E6DB74">"gz-sim-scene-broadcaster-system"</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gz::sim::systems::SceneBroadcaster"</span><span style="color: #FF4689">/&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Yerçekimi (m/s²). Denemeler bölümünde bunu değiştireceksin. --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;gravity&gt;</span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>-9.8<span style="color: #FF4689">&lt;/gravity&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Güneş: yönlü ışık --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;light</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">type=</span><span style="color: #E6DB74">"directional"</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gunes"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;cast_shadows&gt;</span>true<span style="color: #FF4689">&lt;/cast_shadows&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;pose&gt;</span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>10<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #FF4689">&lt;/pose&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;diffuse&gt;</span>0.8<span style="color: #F8F8F2"> </span>0.8<span style="color: #F8F8F2"> </span>0.8<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/diffuse&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;specular&gt;</span>0.2<span style="color: #F8F8F2"> </span>0.2<span style="color: #F8F8F2"> </span>0.2<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/specular&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;direction&gt;</span>-0.5<span style="color: #F8F8F2"> </span>0.1<span style="color: #F8F8F2"> </span>-0.9<span style="color: #FF4689">&lt;/direction&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/light&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Zemin: sonsuz düzlem. static = fizik onu hareket ettirmez. --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;model</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"zemin"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;static&gt;</span>true<span style="color: #FF4689">&lt;/static&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;link</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"link"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;collision</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"carpisma"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;</span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/normal&gt;&lt;size&gt;</span>500<span style="color: #F8F8F2"> </span>500<span style="color: #FF4689">&lt;/size&gt;&lt;/plane&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/collision&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;visual</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gorunum"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;plane&gt;&lt;normal&gt;</span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/normal&gt;&lt;size&gt;</span>500<span style="color: #F8F8F2"> </span>500<span style="color: #FF4689">&lt;/size&gt;&lt;/plane&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;material&gt;&lt;ambient&gt;</span>0.3<span style="color: #F8F8F2"> </span>0.5<span style="color: #F8F8F2"> </span>0.3<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/ambient&gt;&lt;diffuse&gt;</span>0.3<span style="color: #F8F8F2"> </span>0.6<span style="color: #F8F8F2"> </span>0.3<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/diffuse&gt;&lt;/material&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/visual&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;/link&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/model&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Pist: 200 m x 20 m gri ince kutu, kuzeye (y eksenine) bakıyor.</span>
-<span style="color: #959077">         Gazebo'da x = doğu, y = kuzey, z = yukarı (ENU). Yaw 90° ile kutunun uzun kenarı kuzeye döner. --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;model</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"pist"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;static&gt;</span>true<span style="color: #FF4689">&lt;/static&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;pose&gt;</span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0.05<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>1.5708<span style="color: #FF4689">&lt;/pose&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;link</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"link"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;collision</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"carpisma"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;box&gt;&lt;size&gt;</span>200<span style="color: #F8F8F2"> </span>20<span style="color: #F8F8F2"> </span>0.1<span style="color: #FF4689">&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/collision&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;visual</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gorunum"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;box&gt;&lt;size&gt;</span>200<span style="color: #F8F8F2"> </span>20<span style="color: #F8F8F2"> </span>0.1<span style="color: #FF4689">&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;material&gt;&lt;ambient&gt;</span>0.3<span style="color: #F8F8F2"> </span>0.3<span style="color: #F8F8F2"> </span>0.3<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/ambient&gt;&lt;diffuse&gt;</span>0.35<span style="color: #F8F8F2"> </span>0.35<span style="color: #F8F8F2"> </span>0.35<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/diffuse&gt;&lt;/material&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/visual&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;/link&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/model&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Düşen küre: 10 m yükseklikten başlar, -r ile açılınca yere düşer.</span>
-<span style="color: #959077">         static yok -&gt; dinamik. Kütle ve eylemsizlik (inertia) fizik için şart. --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;model</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"kure"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;pose&gt;</span>0<span style="color: #F8F8F2"> </span>10<span style="color: #F8F8F2"> </span>10<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #FF4689">&lt;/pose&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;link</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"link"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;inertial&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;mass&gt;</span>1.0<span style="color: #FF4689">&lt;/mass&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #959077">&lt;!-- Dolu küre: I = 2/5 m r²  (r = 0.5 m) --&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;inertia&gt;&lt;ixx&gt;</span>0.1<span style="color: #FF4689">&lt;/ixx&gt;&lt;iyy&gt;</span>0.1<span style="color: #FF4689">&lt;/iyy&gt;&lt;izz&gt;</span>0.1<span style="color: #FF4689">&lt;/izz&gt;&lt;ixy&gt;</span>0<span style="color: #FF4689">&lt;/ixy&gt;&lt;ixz&gt;</span>0<span style="color: #FF4689">&lt;/ixz&gt;&lt;iyz&gt;</span>0<span style="color: #FF4689">&lt;/iyz&gt;&lt;/inertia&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/inertial&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;collision</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"carpisma"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;sphere&gt;&lt;radius&gt;</span>0.5<span style="color: #FF4689">&lt;/radius&gt;&lt;/sphere&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/collision&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;visual</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gorunum"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;sphere&gt;&lt;radius&gt;</span>0.5<span style="color: #FF4689">&lt;/radius&gt;&lt;/sphere&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;material&gt;&lt;ambient&gt;</span>0.8<span style="color: #F8F8F2"> </span>0.1<span style="color: #F8F8F2"> </span>0.1<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/ambient&gt;&lt;diffuse&gt;</span>0.9<span style="color: #F8F8F2"> </span>0.1<span style="color: #F8F8F2"> </span>0.1<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/diffuse&gt;&lt;/material&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/visual&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;/link&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/model&gt;</span>
-
-<span style="color: #F8F8F2">    </span><span style="color: #959077">&lt;!-- Kutu: pistin üzerinde duran 1 m'lik dinamik küp (uçağın yerine geçen "temsili araç") --&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;model</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"kutu"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;pose&gt;</span>0<span style="color: #F8F8F2"> </span>-10<span style="color: #F8F8F2"> </span>0.6<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #F8F8F2"> </span>0<span style="color: #FF4689">&lt;/pose&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;link</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"link"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;inertial&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;mass&gt;</span>2.0<span style="color: #FF4689">&lt;/mass&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #959077">&lt;!-- Küp: I = m a² / 6  (a = 1 m) --&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;inertia&gt;&lt;ixx&gt;</span>0.333<span style="color: #FF4689">&lt;/ixx&gt;&lt;iyy&gt;</span>0.333<span style="color: #FF4689">&lt;/iyy&gt;&lt;izz&gt;</span>0.333<span style="color: #FF4689">&lt;/izz&gt;&lt;ixy&gt;</span>0<span style="color: #FF4689">&lt;/ixy&gt;&lt;ixz&gt;</span>0<span style="color: #FF4689">&lt;/ixz&gt;&lt;iyz&gt;</span>0<span style="color: #FF4689">&lt;/iyz&gt;&lt;/inertia&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/inertial&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;collision</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"carpisma"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;box&gt;&lt;size&gt;</span>1<span style="color: #F8F8F2"> </span>1<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/collision&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;visual</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">name=</span><span style="color: #E6DB74">"gorunum"</span><span style="color: #FF4689">&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;geometry&gt;&lt;box&gt;&lt;size&gt;</span>1<span style="color: #F8F8F2"> </span>1<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/size&gt;&lt;/box&gt;&lt;/geometry&gt;</span>
-<span style="color: #F8F8F2">          </span><span style="color: #FF4689">&lt;material&gt;&lt;ambient&gt;</span>0.1<span style="color: #F8F8F2"> </span>0.2<span style="color: #F8F8F2"> </span>0.8<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/ambient&gt;&lt;diffuse&gt;</span>0.1<span style="color: #F8F8F2"> </span>0.3<span style="color: #F8F8F2"> </span>0.9<span style="color: #F8F8F2"> </span>1<span style="color: #FF4689">&lt;/diffuse&gt;&lt;/material&gt;</span>
-<span style="color: #F8F8F2">        </span><span style="color: #FF4689">&lt;/visual&gt;</span>
-<span style="color: #F8F8F2">      </span><span style="color: #FF4689">&lt;/link&gt;</span>
-<span style="color: #F8F8F2">    </span><span style="color: #FF4689">&lt;/model&gt;</span>
-
-<span style="color: #F8F8F2">  </span><span style="color: #FF4689">&lt;/world&gt;</span>
-<span style="color: #FF4689">&lt;/sdf&gt;</span>
-</pre></div>
-</div></details>
-<p><a href="uygulama/ilk_dunya.sdf"><code>uygulama/ilk_dunya.sdf</code></a> – önce kendin yaz, takılırsan bak.</p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #A6E22E">source</span><span style="color: #F8F8F2"> </span>ortam.sh
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-r<span style="color: #F8F8F2"> </span>ilk_dunya.sdf<span style="color: #F8F8F2">                         </span><span style="color: #959077"># Ubuntu</span>
-gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-s<span style="color: #F8F8F2"> </span>-r<span style="color: #F8F8F2"> </span>ilk_dunya.sdf<span style="color: #F8F8F2">  </span><span style="color: #FF4689">&amp;&amp;</span><span style="color: #F8F8F2">  </span>gz<span style="color: #F8F8F2"> </span>sim<span style="color: #F8F8F2"> </span>-g<span style="color: #F8F8F2">       </span><span style="color: #959077"># macOS (iki ayrı terminal)</span>
-</code></pre></div>
-
-<p><strong>Sonraki:</strong> <a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2 – ArduPilot SITL ve MAVProxy</a></p>
-<div class="alt-nav"><span></span><a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2 – ArduPilot SITL ve MAVProxy →</a></div>
+<div class="alt-nav"><a href="../../BASLA.html">← Ana sayfa</a><a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2 – ArduPilot ve MAVProxy →</a></div>
 </main>
 </body>
 </html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ders 3 – Uygulama çözümü: araca bağlan ve telemetriyi oku.
+Ders 3 – ders kodu: araca bağlan ve telemetriyi oku.
 
 Ne yapar?
   1. MAVLink bağlantısını açar ve aracın HEARTBEAT (kalp atışı) mesajını bekler.

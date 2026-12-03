@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ders 4 – Uygulama çözümü: hazır olmayı bekle, parametre oku/yaz, mod değiştir, arm/disarm.
+Ders 4 – ders kodu: hazır olmayı bekle, parametre oku/yaz, mod değiştir, arm/disarm.
 
 Ne yapar?
   1. Bağlanır, GPS 3D fix + ön-uçuş (prearm) kontrolleri geçene kadar bekler.

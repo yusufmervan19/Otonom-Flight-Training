@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ders 5 – Uygulama çözümü: TAKEOFF moduyla otonom kalkış ve kalkışı ölçme.
+Ders 5 – ders kodu: TAKEOFF moduyla otonom kalkış ve kalkışı ölçme.
 
 Ne yapar?
   1. Hazır olmayı bekler, TKOFF_ALT'ı (kalkış irtifası) ayarlar.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ders 6 – Uygulama çözümü: pist etrafında bir trafik paterni görevi oluştur, araca yükle,
+Ders 6 – ders kodu: pist etrafında bir trafik paterni görevi oluştur, araca yükle,
 geri oku, doğrula ve QGroundControl'ün açabileceği bir .waypoints dosyasına kaydet.
 
 Ne yapar?

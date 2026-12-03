@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Ders 2 – Uygulama çözümü (1/2): sim.sh'in yaptığını ADIM ADIM, elle yapmak.
+# Ders 2 – ders kodu (1/2): sim.sh'in yaptığını ADIM ADIM, elle yapmak.
 # Amaç: sim.sh'i bir kara kutu olarak değil, üç parçanın birleşimi olarak görmek.
 #
 # Kullanım (depo kökünden):  dersler/02_ardupilot_sitl/uygulama/sitl_elle_baslat.sh

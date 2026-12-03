@@ -3,317 +3,102 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ders 4 – Hazırlık, parametre, mod ve arm</title>
-<style>
-:root { --mavi:#1f5fa8; --acik:#eef4fb; --kenar:#d0d7de; --yazi:#1f2328; --gri:#57606a; }
-* { box-sizing: border-box; }
-body { margin:0; font-family: -apple-system, "Segoe UI", Ubuntu, Roboto, sans-serif; color:var(--yazi);
-       line-height:1.65; font-size:17px; background:#f6f8fa; }
-nav { position:sticky; top:0; z-index:10; background:var(--mavi); padding:10px 24px; display:flex;
-      gap:18px; align-items:center; flex-wrap:wrap; box-shadow:0 1px 4px rgba(0,0,0,.2); }
-nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; opacity:.92; }
-nav a:hover { opacity:1; text-decoration:underline; }
-nav .bosluk { flex:1; }
-main { max-width:960px; margin:24px auto 60px; background:#fff; padding:36px 48px;
-       border:1px solid var(--kenar); border-radius:10px; }
-h1 { color:var(--mavi); border-bottom:3px solid var(--mavi); padding-bottom:10px; margin-top:0; }
-h2 { margin-top:2.2em; padding-bottom:6px; border-bottom:1px solid var(--kenar); }
-h2[id^="uygulama"] { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:10px 14px; color:#1b5e20; }
-h2[id^="denemeler"] { background:#fff8e1; border:1px solid #ffe082; border-radius:8px; padding:10px 14px; color:#8a5a00; }
-h2[id^="cozum"] { background:var(--acik); border:1px solid #b6cfee; border-radius:8px; padding:10px 14px; color:var(--mavi); }
-h3 { margin-top:1.6em; }
-a { color:var(--mavi); }
-code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size:.88em; background:#eff1f3;
-       padding:.15em .4em; border-radius:4px; }
-pre { background:#1e2430; color:#e6edf3; padding:14px 16px; border-radius:8px; overflow-x:auto;
-      line-height:1.45; font-size:14px; }
-pre code { background:none; padding:0; color:inherit; font-size:inherit; }
-.codehilite { border-radius:8px; margin:1em 0; }
-.codehilite pre { margin:0; }
-table { border-collapse:collapse; margin:1em 0; width:100%; font-size:15px; display:block; overflow-x:auto; }
-th, td { border:1px solid var(--kenar); padding:7px 11px; text-align:left; vertical-align:top; }
-th { background:var(--acik); }
-tr:nth-child(even) td { background:#fafbfc; }
-blockquote { margin:1em 0; padding:10px 16px; background:#fff4e5; border-left:5px solid #f0a020;
-             border-radius:0 8px 8px 0; color:#4a3a1a; }
-blockquote p { margin:.3em 0; }
-hr { border:none; border-top:1px dashed var(--kenar); margin:2.5em 0; }
-details { border:1px solid #b6cfee; border-radius:8px; margin:1em 0; background:var(--acik); }
-details summary { cursor:pointer; padding:10px 14px; font-weight:600; color:var(--mavi); }
-details[open] summary { border-bottom:1px solid #b6cfee; }
-details .icerik { padding:0 14px 6px; background:#fff; border-radius:0 0 8px 8px; }
-.ipucu { color:var(--gri); font-size:15px; }
-.alt-nav { display:flex; justify-content:space-between; margin-top:3em; padding-top:1em;
-           border-top:1px solid var(--kenar); font-weight:600; }
-@media (max-width:700px) { main { padding:20px 16px; margin:0; border-radius:0; } }
-</style>
+<title>Ders 4 – Uçağa komut vermek</title>
+<link rel="stylesheet" href="../../stil.css">
 </head>
 <body>
-<nav><a href="../../BASLA.html">⌂ Ana sayfa</a> <a href="../01_gazebo_tanisma/ANLATIM.html" title="Ders 1 – Gazebo&#x27;yu tanıma">Ders 1</a> <a href="../02_ardupilot_sitl/ANLATIM.html" title="Ders 2 – ArduPilot SITL ve MAVProxy">Ders 2</a> <a href="../03_pymavlink_telemetri/ANLATIM.html" title="Ders 3 – Python ile araca bağlanmak (pymavlink) ve telemetri okumak">Ders 3</a> <a href="../04_arm_mod_parametre/ANLATIM.html" style="text-decoration:underline" title="Ders 4 – Hazırlık, parametre, mod ve arm">Ders 4</a> <a href="../05_ilk_kalkis/ANLATIM.html" title="Ders 5 – İlk otonom kalkış (TAKEOFF modu)">Ders 5</a> <a href="../06_gorev_yukleme/ANLATIM.html" title="Ders 6 – Görev (waypoint) yükleme">Ders 6</a> <a href="../07_otonom_kalkis_inis/ANLATIM.html" title="Ders 7 – Otonom kalkış ve iniş (final)">Ders 7</a></nav>
+<nav>
+  <a href="../../BASLA.html">⌂ Ana sayfa</a>
+  <a href="../01_gazebo_tanisma/ANLATIM.html">Ders 1</a>
+  <a href="../02_ardupilot_sitl/ANLATIM.html">Ders 2</a>
+  <a href="../03_pymavlink_telemetri/ANLATIM.html">Ders 3</a>
+  <a href="../04_arm_mod_parametre/ANLATIM.html" class="aktif">Ders 4</a>
+  <a href="../05_ilk_kalkis/ANLATIM.html">Ders 5</a>
+  <a href="../06_gorev_yukleme/ANLATIM.html">Ders 6</a>
+  <a href="../07_otonom_kalkis_inis/ANLATIM.html">Ders 7</a>
+</nav>
 <main>
-<h1 id="ders-4-hazirlik-parametre-mod-ve-arm">Ders 4 – Hazırlık, parametre, mod ve arm</h1>
-<p><strong>Hedef:</strong> Araca Python'dan <strong>komut vermek</strong> ve komutun <strong>gerçekten uygulandığını doğrulamak</strong>.
-Uçmadan önceki her adım: uçuşa hazır mı, parametreler doğru mu, doğru modda mı, arm edildi mi?</p>
-<p><strong>Süre:</strong> ~1 saat  <strong>Ön koşul:</strong> Ders 3</p>
-<hr>
-<h2 id="1-altin-kural-gonderdim-oldu">1. Altın kural: "gönderdim" ≠ "oldu"</h2>
-<p>MAVLink'te komut göndermek bir UDP paketi atmaktır. Paket kaybolabilir, araç reddedebilir
-(ör. PreArm geçmediyse arm etmez). Bu yüzden her komuttan sonra <strong>aracın kendi söylediğine</strong> bakarız:</p>
+<h1>Ders 4 – Uçağa komut vermek</h1>
+
+<div class="ozet"><b>Bu derste öğreneceklerin:</b>
+<ul>
+  <li>Python'dan mod değiştirmek, arm etmek, parametre yazmak</li>
+  <li>Bütün ders kodlarının en önemli kuralı: <b>"gönderdim" yetmez, "uçak yaptı" görülmeli</b></li>
+  <li>Uçuştan önce "uçak hazır mı?" kontrolü</li>
+</ul></div>
+
+<h2>Altın kural: gönder → doğrula → gerekirse tekrar dene</h2>
+<p>Bir komut göndermek, havaya bir mesaj atmak gibidir: kaybolabilir ya da uçak reddedebilir. Bu yüzden
+koddaki her komut fonksiyonu aynı şekilde çalışır:</p>
+<pre>
+  komutu gönder
+     ↓
+  uçağın cevabına bak ──→ istediğimiz olmuş mu? ── evet ──→ devam
+     ↑                          │
+     └──── hayır, tekrar gönder ┘     (belli bir süre geçerse: HATA ver, dur)
+</pre>
+<p>Uçağın "yaptım" dediğini nereden anlarız?</p>
 <table>
-<thead>
-<tr>
-<th>Komut</th>
-<th>Doğrulama</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Mod değiştir (<code>set_mode</code>)</td>
-<td>Sonraki <code>HEARTBEAT.custom_mode</code> istenen mod mu?</td>
-</tr>
-<tr>
-<td>Arm / disarm</td>
-<td><code>HEARTBEAT.base_mode</code> içindeki <code>MAV_MODE_FLAG_SAFETY_ARMED</code> biti</td>
-</tr>
-<tr>
-<td>Parametre yaz</td>
-<td>Araç yazdığı değeri <code>PARAM_VALUE</code> ile geri yollar; o değer mi?</td>
-</tr>
-<tr>
-<td>Genel komut (<code>COMMAND_LONG</code>)</td>
-<td><code>COMMAND_ACK.result == MAV_RESULT_ACCEPTED</code></td>
-</tr>
-</tbody>
+<tr><th>Komut</th><th>Doğrulama</th></tr>
+<tr><td>Mod değiştir</td><td>Sonraki <code>HEARTBEAT</code>'teki mod istediğimiz mod mu?</td></tr>
+<tr><td>Arm / disarm</td><td><code>HEARTBEAT</code>'teki "armed" işareti açık mı / kapalı mı?</td></tr>
+<tr><td>Parametre yaz</td><td>Uçak yazdığı değeri geri yollar. O değer bizim yazdığımız mı?</td></tr>
 </table>
-<p>Gelmezse belli bir süre <strong>tekrar dene</strong>, süre dolarsa açık bir hatayla dur. Sessizce devam eden
-betik, gerçek uçakta en tehlikeli betiktir.</p>
-<h2 id="2-ucusa-hazir-mi">2. Uçuşa hazır mı?</h2>
-<p>İki şeye bakıyoruz:</p>
+<div class="not">Sessizce "herhalde olmuştur" deyip devam eden kod gerçek uçakta tehlikelidir. Örneğin arm
+olmadan kalkış sanmak, ya da yanlış modda görev başlatmak.</div>
+
+<h2>Uçak hazır mı?</h2>
+<p>Kalkmadan önce iki şeyi bekleriz:</p>
 <ol>
-<li><strong>GPS:</strong> <code>GPS_RAW_INT.fix_type &gt;= 3</code> (3D konum). Uçak nerede olduğunu bilmeden otonom uçamaz.</li>
-<li><strong>PreArm:</strong> <code>SYS_STATUS.onboard_control_sensors_health</code> içindeki <code>MAV_SYS_STATUS_PREARM_CHECK</code> biti.
-   ArduPilot tüm arm kontrollerini geçtiyse bu bit 1 olur. Geçmediyse <code>STATUSTEXT</code> ile
-   <code>PreArm: ...</code> diye nedenini söyler: bunu ekrana yazdır, kullanıcı ne beklediğini görsün.</li>
+  <li><b>GPS kilitli mi?</b> Uçak nerede olduğunu bilmeden kendi kendine uçamaz.</li>
+  <li><b>PreArm kontrolleri geçti mi?</b> ArduPilot sensörleri kontrol eder. Geçmediyse nedenini
+    <code>PreArm: ...</code> mesajıyla söyler; kod bunu ekrana yazar.</li>
 </ol>
-<p>SITL yeni açıldığında EKF'in (durum kestiricisi) oturması ~20-40 s sürer; bu sürede PreArm geçmez. Normal.</p>
-<h2 id="3-parametre-okuma-yazma">3. Parametre okuma / yazma</h2>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #959077"># Oku</span>
-<span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_request_read_send(sys,</span> <span style="color: #F8F8F2">comp,</span> <span style="color: #E6DB74">b'TKOFF_ALT'</span><span style="color: #F8F8F2">,</span> <span style="color: #FF4689">-</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>        <span style="color: #959077"># -1: isimle ara</span>
-<span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'PARAM_VALUE'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">,</span>
-                   <span style="color: #F8F8F2">condition</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'PARAM_VALUE.param_id=="TKOFF_ALT"'</span><span style="color: #F8F8F2">)</span>
-<span style="color: #959077"># Yaz</span>
-<span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_set_send(sys,</span> <span style="color: #F8F8F2">comp,</span> <span style="color: #E6DB74">b'TKOFF_ALT'</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">40.0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_PARAM_TYPE_REAL32)</span>
-<span style="color: #959077"># -&gt; araç PARAM_VALUE ile yeni değeri yollar: 40.0 mı?</span>
-</code></pre></div>
+<p>Simülasyon yeni açıldığında bu 20-40 saniye sürer; bekleme normal.</p>
 
-<p><code>condition</code>: başka parametrelerin PARAM_VALUE mesajları da gelebilir; sadece istediğimiz isme bakıyoruz.
-Parametre isimleri en fazla 16 karakter ve <strong>byte</strong> (<code>b'...'</code> veya <code>.encode()</code>).</p>
-<h2 id="4-mod-degistirmek">4. Mod değiştirmek</h2>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #F8F8F2">mod_no</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mode_mapping()[</span><span style="color: #E6DB74">'TAKEOFF'</span><span style="color: #F8F8F2">]</span>    <span style="color: #959077"># isim -&gt; numara (ArduPlane: MANUAL=0, AUTO=10, RTL=11, TAKEOFF=13)</span>
-<span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">set_mode(mod_no)</span>
-<span style="color: #959077"># doğrula: HEARTBEAT.custom_mode == mod_no</span>
-</code></pre></div>
+<h2>Kodun mantığı</h2>
+<p><a href="uygulama/arm_mod_param.py"><code>uygulama/arm_mod_param.py</code></a> beş fonksiyondan oluşur.
+<b>Bu fonksiyonlar Ders 5, 6 ve 7'de aynen tekrar kullanılıyor</b>, o yüzden ne yaptıklarını iyi anla:</p>
+<table>
+<tr><th>Fonksiyon</th><th>Ne yapar</th></tr>
+<tr><td><code>baglan()</code></td><td>Uçağa bağlanır (Ders 3)</td></tr>
+<tr><td><code>ucusa_hazir_bekle()</code></td><td>GPS ve PreArm tamam olana kadar bekler</td></tr>
+<tr><td><code>param_oku()</code> / <code>param_yaz()</code></td><td>Bir ayarı okur / yazar ve geri gelen değerle doğrular</td></tr>
+<tr><td><code>mod_ayarla()</code></td><td>Modu değiştirir, HEARTBEAT'ten doğrular</td></tr>
+<tr><td><code>arm_disarm()</code></td><td>Arm veya disarm eder, HEARTBEAT'ten doğrular</td></tr>
+</table>
+<p>Program akışı:</p>
+<pre>
+ bağlan → hazır olmasını bekle → TKOFF_ALT'ı oku (50) → 40 yaz, doğrula
+        → MANUAL moduna geç → ARM → 3 sn bekle → DISARM → TKOFF_ALT'ı eski haline getir
+</pre>
+<p><b>Neden arm'dan önce MANUAL?</b> Arm, motora izin verir. TAKEOFF veya AUTO modunda arm edersen motor
+hemen tam gaz açılır. MANUAL'de gazı pilot verir; bu derste kimse gaz vermediği için hiçbir şey dönmez.</p>
 
-<h2 id="5-arm-disarm">5. Arm / disarm</h2>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code><span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(sys,</span> <span style="color: #F8F8F2">comp,</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_COMPONENT_ARM_DISARM,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span>
-                        <span style="color: #AE81FF">1</span><span style="color: #F8F8F2">,</span>            <span style="color: #959077"># param1: 1 = arm, 0 = disarm</span>
-                        <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-</code></pre></div>
-
-<p>Doğrulama <code>HEARTBEAT.base_mode &amp; MAV_MODE_FLAG_SAFETY_ARMED</code>. Araç ayrıca <code>COMMAND_ACK</code> yollar;
-<code>result</code> 0 değilse reddetmiştir (<code>STATUSTEXT</code>'te nedeni yazar).</p>
-<p><strong>Neden arm'dan önce MANUAL?</strong> Arm, motorun çalışmasına izin verir. TAKEOFF veya AUTO'da arm edersen
-motor <strong>hemen</strong> tam gaz açılır. Bu derste sadece arm/disarm denediğimiz için MANUAL'de yapıyoruz:
-gaz çubuğu sıfırda, hiçbir şey dönmez. (Ders 5'te bilerek TAKEOFF'ta arm edeceğiz.)</p>
-<p><strong>Güvenlik notu:</strong> Gerçek uçakta havada disarm = motor durur = uçak düşer. Disarm sadece yerde.</p>
-<hr>
-<h2 id="uygulama-hazirla-ayarla-arm-et">UYGULAMA – Hazırla, ayarla, arm et</h2>
-<p><code>arm_mod_param.py</code> adında bir betik yaz. Sırasıyla:</p>
+<div class="kutu uygulama">
+<h2>Uygulama</h2>
 <ol>
-<li>Bağlan; <code>GPS_RAW_INT</code> ve <code>SYS_STATUS</code>'u 2 Hz iste</li>
-<li><strong><code>ucusa_hazir_bekle()</code></strong>: GPS 3D fix ve PreArm biti gelene kadar bekle (en fazla 120 s);
-   beklerken gelen <code>PreArm:</code> mesajlarını yazdır</li>
-<li><strong><code>param_oku()</code></strong> ile <code>TKOFF_ALT</code>'ı oku ve yazdır</li>
-<li><strong><code>param_yaz()</code></strong> ile <code>TKOFF_ALT</code>'ı <code>--tkoff-alt</code> argümanındaki değere (varsayılan 40) yaz, geri gelen
-   değerle doğrula</li>
-<li><strong><code>mod_ayarla()</code></strong> ile MANUAL'e geç (HEARTBEAT ile doğrula, 10 s içinde olmazsa hata)</li>
-<li><strong><code>arm_disarm(True)</code></strong> ile arm et, 3 s bekle, <strong><code>arm_disarm(False)</code></strong> ile disarm et</li>
-<li><code>TKOFF_ALT</code>'ı eski değerine geri yaz</li>
+  <li><code>./sim.sh</code> ile simülasyonu aç ve "Hazır" yazınca hemen çalıştır:
+<pre>venv/bin/python dersler/04_arm_mod_parametre/uygulama/arm_mod_param.py</pre></li>
+  <li>Çıktıyı izle. Her adımdan sonra bir doğrulama satırı var: <code>[PARAM] ... doğrulandı</code>,
+    <code>[MOD] MANUAL</code>, <code>[ARM] tamam</code>. Aradaki <code>Throttle armed</code> satırı uçağın kendi mesajı.</li>
+  <li>Kodda <code>mod_ayarla()</code> fonksiyonunu bul. Yukarıdaki "gönder → doğrula → tekrar dene" şemasının hangi
+    satırlara denk geldiğini göster.</li>
 </ol>
-<p>Fonksiyonları ayrı yaz: Ders 5, 6, 7'de aynen kullanacaksın.</p>
-<p><strong>Beklenen çıktı:</strong></p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>[HAZIRLIK] Araç hazır.
-[PARAM] TKOFF_ALT = 50 m
-[PARAM] TKOFF_ALT -&gt; 40 m yazıldı ve doğrulandı
-[MOD] MANUAL
-   Throttle armed
-[ARM] tamam
-   Throttle disarmed
-[DISARM] tamam
-[PARAM] TKOFF_ALT eski değerine (50 m) geri alındı. Bitti.
-</code></pre></div>
+</div>
 
-<h2 id="denemeler">DENEMELER</h2>
+<div class="kutu deneme">
+<h2>Denemeler</h2>
 <ol>
-<li>SITL'i <code>./sim.sh --wipe</code> ile yeni açıp betiği <strong>hemen</strong> çalıştır. Hangi <code>PreArm:</code> mesajlarını
-   görüyorsun, kaç saniyede hazır oluyor?</li>
-<li><code>param_yaz(m, 'TKOFF_ALTT', 40)</code> (yanlış isim) dene. Ne oluyor? Betiğin bunu yakalaması için ne lazım?</li>
-<li><code>ARMING_CHECK</code> parametresini oku. 0 yapmak ne demek olurdu? (Simülasyonda dene, <strong>gerçek uçakta asla</strong>.)</li>
-<li>Arm ettikten sonra <code>TAKEOFF</code> moduna geç (Ders 5'e önden bakış). Ne oldu? Hemen <code>RTL</code> ver ve <code>./sim.sh stop</code>.</li>
-<li><code>m.mode_mapping()</code>'i yazdır. ArduPlane'in tüm modlarını ve numaralarını gör.</li>
-<li>Arm reddedilsin diye bir durum yarat (ör. simülasyon açılır açılmaz arm et) ve <code>COMMAND_ACK.result</code>
-   değerini yazdır. <code>MAV_RESULT</code> listesinde karşılığı ne?</li>
+  <li><code>./sim.sh --wipe</code> ile aç ve kodu <b>hemen</b> çalıştır. Hangi <code>PreArm:</code> mesajlarını görüyorsun?
+    Kaç saniyede hazır oldu?</li>
+  <li><code>--tkoff-alt 75</code> ile çalıştır. Çıktıda ne değişti?</li>
+  <li><code>./sim.sh stop</code> yap ve kodu simülasyon kapalıyken çalıştır. Kod ne kadar bekliyor, hangi hatayla duruyor?
+    Bu bekleme süresi koddaki hangi sayı?</li>
 </ol>
-<h2 id="cozum">Çözüm</h2>
-<details><summary>Çözümü göster: <code>uygulama/arm_mod_param.py</code> (141 satır)</summary><div class="icerik"><p class="ipucu">Önce kendin yazmayı dene. Dosyanın kendisi: <a href="uygulama/arm_mod_param.py">uygulama/arm_mod_param.py</a></p><div class="highlight" style="background: #272822"><pre style="line-height: 125%;"><span></span><span style="color: #959077">#!/usr/bin/env python3</span>
-<span style="color: #E6DB74">"""</span>
-<span style="color: #E6DB74">Ders 4 – Uygulama çözümü: hazır olmayı bekle, parametre oku/yaz, mod değiştir, arm/disarm.</span>
+</div>
 
-<span style="color: #E6DB74">Ne yapar?</span>
-<span style="color: #E6DB74">  1. Bağlanır, GPS 3D fix + ön-uçuş (prearm) kontrolleri geçene kadar bekler.</span>
-<span style="color: #E6DB74">  2. TKOFF_ALT parametresini okur, yeni değer yazar, geri okuyup doğrular.</span>
-<span style="color: #E6DB74">  3. MANUAL moduna geçer, aracı ARM eder, 3 s bekler, DISARM eder.</span>
-<span style="color: #E6DB74">  Her komutta aracın cevabını (COMMAND_ACK / HEARTBEAT) kontrol eder: "gönderdim" yetmez,</span>
-<span style="color: #E6DB74">  "araç kabul etti" görülmeli.</span>
-
-<span style="color: #E6DB74">Kullanım (simülasyon açıkken, depo kökünden):</span>
-<span style="color: #E6DB74">  venv/bin/python dersler/04_arm_mod_parametre/uygulama/arm_mod_param.py [--tkoff-alt 40]</span>
-<span style="color: #E6DB74">"""</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> argparse</span>
-<span style="color: #FF4689">import</span><span style="color: #F8F8F2"> time</span>
-
-<span style="color: #FF4689">from</span><span style="color: #F8F8F2"> pymavlink </span><span style="color: #FF4689">import</span> <span style="color: #F8F8F2">mavutil</span>
-
-<span style="color: #F8F8F2">C</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">baglan</span><span style="color: #F8F8F2">(adres):</span>
-    <span style="color: #F8F8F2">m</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">mavutil</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mavlink_connection(adres,</span> <span style="color: #F8F8F2">source_system</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">250</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[BAĞLANTI] {</span><span style="color: #F8F8F2">adres</span><span style="color: #E6DB74">} bekleniyor..."</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">wait_heartbeat(timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">30</span><span style="color: #F8F8F2">)</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"HEARTBEAT gelmedi. Simülasyon açık mı? (./sim.sh)"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[BAĞLANTI] Araç: sistem={</span><span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #959077"># GPS ve SYS_STATUS'u saniyede 2 kez iste (hazırlık kontrolü bunlara bakıyor)</span>
-    <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">mesaj_id</span> <span style="color: #FF4689">in</span> <span style="color: #F8F8F2">(C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAVLINK_MSG_ID_GPS_RAW_INT,</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAVLINK_MSG_ID_SYS_STATUS):</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span>
-                                <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_SET_MESSAGE_INTERVAL,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">mesaj_id,</span> <span style="color: #AE81FF">500000</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">m</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">ucusa_hazir_bekle</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">120</span><span style="color: #F8F8F2">):</span>
-<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">"""GPS 3D fix + PREARM kontrolleri geçene kadar bekler."""</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[HAZIRLIK] GPS ve ön-uçuş kontrolleri bekleniyor (SITL açılışında ~30 s sürebilir)..."</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">prearm_ok</span> <span style="color: #FF4689">=</span> <span style="color: #66D9EF">False</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'GPS_RAW_INT'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'SYS_STATUS'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #66D9EF">continue</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'GPS_RAW_INT'</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">fix_type</span> <span style="color: #FF4689">&gt;=</span> <span style="color: #AE81FF">3</span>                 <span style="color: #959077"># 3 = 3D fix (SITL çoğu zaman 6 = RTK verir)</span>
-        <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'SYS_STATUS'</span><span style="color: #F8F8F2">:</span>
-            <span style="color: #959077"># SYS_STATUS'taki PREARM_CHECK biti: tüm arm kontrolleri geçti mi?</span>
-            <span style="color: #F8F8F2">prearm_ok</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">bool</span><span style="color: #F8F8F2">(msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">onboard_control_sensors_health</span> <span style="color: #FF4689">&amp;</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_SYS_STATUS_PREARM_CHECK)</span>
-        <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'STATUSTEXT'</span> <span style="color: #FF4689">and</span> <span style="color: #E6DB74">'PreArm'</span> <span style="color: #FF4689">in</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>                    <span style="color: #959077"># neden hazır olmadığını araç söyler</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">gps_ok</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">prearm_ok:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"[HAZIRLIK] Araç hazır."</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"Araç zamanında hazır olmadı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">param_oku</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">ad):</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_request_read_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">ad</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">encode(),</span> <span style="color: #FF4689">-</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'PARAM_VALUE'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">,</span>
-                       <span style="color: #F8F8F2">condition</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">f'PARAM_VALUE.param_id=="{</span><span style="color: #F8F8F2">ad</span><span style="color: #E6DB74">}"'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">ad</span><span style="color: #E6DB74">} okunamadı"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_value</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">param_yaz</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">ad,</span> <span style="color: #F8F8F2">deger):</span>
-    <span style="color: #959077"># Araç yazdığı değeri PARAM_VALUE ile geri yollar: bu bizim "onay"ımız</span>
-    <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_set_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span> <span style="color: #F8F8F2">ad</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">encode(),</span> <span style="color: #A6E22E">float</span><span style="color: #F8F8F2">(deger),</span>
-                         <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_PARAM_TYPE_REAL32)</span>
-    <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'PARAM_VALUE'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">5</span><span style="color: #F8F8F2">,</span>
-                       <span style="color: #F8F8F2">condition</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">f'PARAM_VALUE.param_id=="{</span><span style="color: #F8F8F2">ad</span><span style="color: #E6DB74">}"'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span> <span style="color: #FF4689">or</span> <span style="color: #A6E22E">abs</span><span style="color: #F8F8F2">(msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_value</span> <span style="color: #FF4689">-</span> <span style="color: #F8F8F2">deger)</span> <span style="color: #FF4689">&gt;</span> <span style="color: #AE81FF">1e-3</span><span style="color: #F8F8F2">:</span>
-        <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">ad</span><span style="color: #E6DB74">} yazılamadı"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #66D9EF">return</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">param_value</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">mod_ayarla</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">mod_adi,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">10</span><span style="color: #F8F8F2">):</span>
-    <span style="color: #F8F8F2">mod_no</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mode_mapping()[mod_adi]</span>          <span style="color: #959077"># "MANUAL" -&gt; 0, "AUTO" -&gt; 10 ... (ArduPlane)</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">set_mode(mod_no)</span>
-        <span style="color: #F8F8F2">hb</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'HEARTBEAT'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">2</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #959077"># Modun gerçekten değiştiğini HEARTBEAT'ten doğrula</span>
-        <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">hb</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">hb</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_srcSystem()</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">hb</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">custom_mode</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">mod_no:</span>
-            <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[MOD] {</span><span style="color: #F8F8F2">mod_adi</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">mod_adi</span><span style="color: #E6DB74">} moduna geçilemedi"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">arm_disarm</span><span style="color: #F8F8F2">(m,</span> <span style="color: #F8F8F2">arm,</span> <span style="color: #F8F8F2">zaman_asimi</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">20</span><span style="color: #F8F8F2">):</span>
-<span style="color: #F8F8F2">    </span><span style="color: #E6DB74">"""arm=True -&gt; ARM, arm=False -&gt; DISARM. HEARTBEAT'teki ARMED bitiyle doğrular."""</span>
-    <span style="color: #F8F8F2">hedef</span> <span style="color: #FF4689">=</span> <span style="color: #E6DB74">'ARM'</span> <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">arm</span> <span style="color: #66D9EF">else</span> <span style="color: #E6DB74">'DISARM'</span>
-    <span style="color: #F8F8F2">bitis</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">+</span> <span style="color: #F8F8F2">zaman_asimi</span>
-    <span style="color: #66D9EF">while</span> <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">time()</span> <span style="color: #FF4689">&lt;</span> <span style="color: #F8F8F2">bitis:</span>
-        <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">mav</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command_long_send(m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system,</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_component,</span>
-                                <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_COMPONENT_ARM_DISARM,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span>
-                                <span style="color: #AE81FF">1</span> <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">arm</span> <span style="color: #66D9EF">else</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">,</span> <span style="color: #AE81FF">0</span><span style="color: #F8F8F2">)</span>
-        <span style="color: #66D9EF">for</span> <span style="color: #F8F8F2">_</span> <span style="color: #FF4689">in</span> <span style="color: #A6E22E">range</span><span style="color: #F8F8F2">(</span><span style="color: #AE81FF">4</span><span style="color: #F8F8F2">):</span>
-            <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">recv_match(</span><span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #F8F8F2">[</span><span style="color: #E6DB74">'COMMAND_ACK'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'HEARTBEAT'</span><span style="color: #F8F8F2">,</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">],</span> <span style="color: #F8F8F2">blocking</span><span style="color: #FF4689">=</span><span style="color: #66D9EF">True</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">timeout</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">1</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span> <span style="color: #FF4689">is</span> <span style="color: #66D9EF">None</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #66D9EF">continue</span>
-            <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'STATUSTEXT'</span><span style="color: #F8F8F2">:</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">text</span><span style="color: #E6DB74">}"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'COMMAND_ACK'</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">command</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_CMD_COMPONENT_ARM_DISARM</span> \
-                    <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">result</span> <span style="color: #FF4689">!=</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_RESULT_ACCEPTED:</span>
-                <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"   {</span><span style="color: #F8F8F2">hedef</span><span style="color: #E6DB74">} reddedildi (sonuç kodu {</span><span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">result</span><span style="color: #E6DB74">}), tekrar deneniyor"</span><span style="color: #F8F8F2">)</span>
-            <span style="color: #66D9EF">elif</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_type()</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'HEARTBEAT'</span> <span style="color: #FF4689">and</span> <span style="color: #F8F8F2">msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">get_srcSystem()</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">m</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">target_system:</span>
-                <span style="color: #F8F8F2">armed</span> <span style="color: #FF4689">=</span> <span style="color: #A6E22E">bool</span><span style="color: #F8F8F2">(msg</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">base_mode</span> <span style="color: #FF4689">&amp;</span> <span style="color: #F8F8F2">C</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">MAV_MODE_FLAG_SAFETY_ARMED)</span>
-                <span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">armed</span> <span style="color: #FF4689">==</span> <span style="color: #F8F8F2">arm:</span>
-                    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[{</span><span style="color: #F8F8F2">hedef</span><span style="color: #E6DB74">}] tamam"</span><span style="color: #F8F8F2">)</span>
-                    <span style="color: #66D9EF">return</span>
-    <span style="color: #66D9EF">raise</span> <span style="color: #A6E22E">SystemExit</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"{</span><span style="color: #F8F8F2">hedef</span><span style="color: #E6DB74">} yapılamadı"</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">def</span><span style="color: #F8F8F2"> </span><span style="color: #A6E22E">main</span><span style="color: #F8F8F2">():</span>
-    <span style="color: #F8F8F2">ap</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">argparse</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">ArgumentParser()</span>
-    <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">add_argument(</span><span style="color: #E6DB74">'--baglanti'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">default</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'udpin:127.0.0.1:14551'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">add_argument(</span><span style="color: #E6DB74">'--tkoff-alt'</span><span style="color: #F8F8F2">,</span> <span style="color: #A6E22E">type</span><span style="color: #FF4689">=</span><span style="color: #A6E22E">float</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">default</span><span style="color: #FF4689">=</span><span style="color: #AE81FF">40</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">help</span><span style="color: #FF4689">=</span><span style="color: #E6DB74">'TKOFF_ALT için yazılacak değer (m)'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">args</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">ap</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">parse_args()</span>
-
-    <span style="color: #F8F8F2">m</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">baglan(args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">baglanti)</span>
-    <span style="color: #F8F8F2">ucusa_hazir_bekle(m)</span>
-
-    <span style="color: #F8F8F2">eski</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">param_oku(m,</span> <span style="color: #E6DB74">'TKOFF_ALT'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[PARAM] TKOFF_ALT = {</span><span style="color: #F8F8F2">eski</span><span style="color: #E6DB74">:.0f} m"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">yeni</span> <span style="color: #FF4689">=</span> <span style="color: #F8F8F2">param_yaz(m,</span> <span style="color: #E6DB74">'TKOFF_ALT'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">args</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">tkoff_alt)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[PARAM] TKOFF_ALT -&gt; {</span><span style="color: #F8F8F2">yeni</span><span style="color: #E6DB74">:.0f} m yazıldı ve doğrulandı"</span><span style="color: #F8F8F2">)</span>
-
-    <span style="color: #F8F8F2">mod_ayarla(m,</span> <span style="color: #E6DB74">'MANUAL'</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">arm_disarm(m,</span> <span style="color: #66D9EF">True</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">"   3 s arm'lı bekleniyor (Gazebo'da pervane dönmez: MANUAL'de gaz çubuğu sıfırda)"</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">time</span><span style="color: #FF4689">.</span><span style="color: #F8F8F2">sleep(</span><span style="color: #AE81FF">3</span><span style="color: #F8F8F2">)</span>
-    <span style="color: #F8F8F2">arm_disarm(m,</span> <span style="color: #66D9EF">False</span><span style="color: #F8F8F2">)</span>
-
-    <span style="color: #F8F8F2">param_yaz(m,</span> <span style="color: #E6DB74">'TKOFF_ALT'</span><span style="color: #F8F8F2">,</span> <span style="color: #F8F8F2">eski)</span>
-    <span style="color: #A6E22E">print</span><span style="color: #F8F8F2">(</span><span style="color: #E6DB74">f"[PARAM] TKOFF_ALT eski değerine ({</span><span style="color: #F8F8F2">eski</span><span style="color: #E6DB74">:.0f} m) geri alındı. Bitti."</span><span style="color: #F8F8F2">)</span>
-
-
-<span style="color: #66D9EF">if</span> <span style="color: #F8F8F2">__name__</span> <span style="color: #FF4689">==</span> <span style="color: #E6DB74">'__main__'</span><span style="color: #F8F8F2">:</span>
-    <span style="color: #F8F8F2">main()</span>
-</pre></div>
-</div></details>
-<p><a href="uygulama/arm_mod_param.py"><code>uygulama/arm_mod_param.py</code></a></p>
-<div class="codehilite" style="background: #272822"><pre style="line-height: 125%;"><span></span><code>venv/bin/python<span style="color: #F8F8F2"> </span>dersler/04_arm_mod_parametre/uygulama/arm_mod_param.py<span style="color: #F8F8F2"> </span>--tkoff-alt<span style="color: #F8F8F2"> </span><span style="color: #AE81FF">40</span>
-</code></pre></div>
-
-<p><strong>Sonraki:</strong> <a href="../05_ilk_kalkis/ANLATIM.html">Ders 5 – İlk otonom kalkış (TAKEOFF modu)</a></p>
-<div class="alt-nav"><a href="../03_pymavlink_telemetri/ANLATIM.html">← Ders 3 – Python ile araca bağlanmak (pymavlink) ve telemetri okumak</a><a href="../05_ilk_kalkis/ANLATIM.html">Ders 5 – İlk otonom kalkış (TAKEOFF modu) →</a></div>
+<div class="alt-nav"><a href="../03_pymavlink_telemetri/ANLATIM.html">← Ders 3 – pymavlink ile uçağı dinlemek</a><a href="../05_ilk_kalkis/ANLATIM.html">Ders 5 – İlk otonom kalkış →</a></div>
 </main>
 </body>
 </html>
