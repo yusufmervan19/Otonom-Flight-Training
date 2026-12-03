@@ -1,0 +1,30 @@
+# Ders 2 – Uygulama çözümü (2/2): MAVProxy komut satırından elle kalkış
+# Simülasyonu "./sim.sh --konsol" ile (veya sitl_elle_baslat.sh ile) aç; MAVProxy istemi
+# (MANUAL>) gelince komutları SIRAYLA yaz. '#' ile başlayan satırlar açıklama, yazma.
+
+# --- 1. Aracı tanı ---
+status                      # gelen son mesajların özeti (çok uzun; GPS_RAW_INT, VFR_HUD'a bak)
+param show TKOFF_ALT        # kalkış irtifası (params/minitalon_egitim.param'dan 50 gelmeli)
+param show ARMING_CHECK     # arm öncesi kontroller (1 = hepsi açık)
+mode                        # kullanılabilir uçuş modlarını listele
+
+# --- 2. Hazır mı? ---
+# Ekranda "AP: EKF... IMU0 is using GPS" görünmeli ve PreArm hatası OLMAMALI. Yoksa ~30 s bekle.
+arm prearms                 # ön-uçuş kontrollerini çalıştırır; sorun varsa "PreArm: ..." yazar
+
+# --- 3. Kalkış irtifasını ayarla ve kalk ---
+param set TKOFF_ALT 40
+mode TAKEOFF                # önce mod...
+arm throttle                # ...sonra arm. Arm anında gaz açılır, uçak pistte hızlanır.
+
+# --- 4. İzle ---
+# Gazebo arayüzünde uçağı izle. MAVProxy ekranında irtifa mesajları akar:
+#   "Takeoff to 40m for 200.0m heading ..."  -> kalkış başladı
+#   "Takeoff complete at ..."                -> hedef irtifa; uçak ileride tur atmaya başlar
+
+# --- 5. Eve dön ---
+mode RTL                    # home üzerine gel ve tur at (iniş yok: o Ders 7'de)
+
+# --- 6. Bitir ---
+# Havada disarm EDİLMEZ (gerçek uçakta düşer). Simülasyonda kapatmak yeterli:
+#   Ctrl+C  ve sonra  ./sim.sh stop

@@ -1,0 +1,14 @@
+# Kurulumda indirilen / derlenen kaynaklar (kurulum/kaynaklar.sh yeniden oluşturur)
+/kaynaklar/
+# Python sanal ortamı
+/venv/
+# SITL çalışma klasörleri (eeprom, loglar) ve uçuş kayıtları
+/sitl/
+/loglar/
+*.log
+*.tlog
+*.BIN
+__pycache__/
+*.pyc
+.DS_Store
+dersler/06_gorev_yukleme/uygulama/gorev.waypoints

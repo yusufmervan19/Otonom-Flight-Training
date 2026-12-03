@@ -1,0 +1,105 @@
+<?xml version="1.0" ?>
+<!--
+  Ders 1 – Uygulama çözümü: ilk Gazebo dünyası
+  Çalıştır:
+    Ubuntu : gz sim -r ilk_dunya.sdf
+    macOS  : gz sim -s -r ilk_dunya.sdf   (bir terminal)   +   gz sim -g   (ikinci terminal)
+  (ortam.sh source edildiyse bu klasörde olmana gerek yok: Gazebo dosyayı GZ_SIM_RESOURCE_PATH'te bulur)
+-->
+<sdf version="1.9">
+  <world name="ilk_dunya">
+
+    <!-- Fizik: 1 ms adım, gerçek zaman hızında (real_time_factor 1) -->
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- Dünya "sistemleri" (eklentiler). Bunlar olmadan dünya fizik çalıştırmaz, GUI'ye görüntü gitmez. -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <!-- Yerçekimi (m/s²). Denemeler bölümünde bunu değiştireceksin. -->
+    <gravity>0 0 -9.8</gravity>
+
+    <!-- Güneş: yönlü ışık -->
+    <light type="directional" name="gunes">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <!-- Zemin: sonsuz düzlem. static = fizik onu hareket ettirmez. -->
+    <model name="zemin">
+      <static>true</static>
+      <link name="link">
+        <collision name="carpisma">
+          <geometry><plane><normal>0 0 1</normal><size>500 500</size></plane></geometry>
+        </collision>
+        <visual name="gorunum">
+          <geometry><plane><normal>0 0 1</normal><size>500 500</size></plane></geometry>
+          <material><ambient>0.3 0.5 0.3 1</ambient><diffuse>0.3 0.6 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pist: 200 m x 20 m gri ince kutu, kuzeye (y eksenine) bakıyor.
+         Gazebo'da x = doğu, y = kuzey, z = yukarı (ENU). Yaw 90° ile kutunun uzun kenarı kuzeye döner. -->
+    <model name="pist">
+      <static>true</static>
+      <pose>0 0 0.05 0 0 1.5708</pose>
+      <link name="link">
+        <collision name="carpisma">
+          <geometry><box><size>200 20 0.1</size></box></geometry>
+        </collision>
+        <visual name="gorunum">
+          <geometry><box><size>200 20 0.1</size></box></geometry>
+          <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.35 0.35 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Düşen küre: 10 m yükseklikten başlar, -r ile açılınca yere düşer.
+         static yok -> dinamik. Kütle ve eylemsizlik (inertia) fizik için şart. -->
+    <model name="kure">
+      <pose>0 10 10 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>1.0</mass>
+          <!-- Dolu küre: I = 2/5 m r²  (r = 0.5 m) -->
+          <inertia><ixx>0.1</ixx><iyy>0.1</iyy><izz>0.1</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="carpisma">
+          <geometry><sphere><radius>0.5</radius></sphere></geometry>
+        </collision>
+        <visual name="gorunum">
+          <geometry><sphere><radius>0.5</radius></sphere></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Kutu: pistin üzerinde duran 1 m'lik dinamik küp (uçağın yerine geçen "temsili araç") -->
+    <model name="kutu">
+      <pose>0 -10 0.6 0 0 0</pose>
+      <link name="link">
+        <inertial>
+          <mass>2.0</mass>
+          <!-- Küp: I = m a² / 6  (a = 1 m) -->
+          <inertia><ixx>0.333</ixx><iyy>0.333</iyy><izz>0.333</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia>
+        </inertial>
+        <collision name="carpisma">
+          <geometry><box><size>1 1 1</size></box></geometry>
+        </collision>
+        <visual name="gorunum">
+          <geometry><box><size>1 1 1</size></box></geometry>
+          <material><ambient>0.1 0.2 0.8 1</ambient><diffuse>0.1 0.3 0.9 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

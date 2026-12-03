@@ -1,0 +1,3 @@
+# Ders kodları yalnızca pymavlink kullanır.
+# macOS'ta MAVProxy vb. ayrıca kurulur (kurulum/macos.sh).
+pymavlink==2.4.50

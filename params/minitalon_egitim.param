@@ -1,0 +1,95 @@
+# Otonom Uçuş Eğitimi – Mini Talon V-tail (Gazebo) için kalkış / iniş ayarları
+# ArduPlane 4.7.1. sim.sh bunu SITL_Models'teki mini_talon_vtail.param'dan SONRA yükler;
+# aynı isimli parametrelerde bu dosya geçerli olur. Ayrıntılı anlatım: dersler/07_otonom_kalkis_inis
+# Değerler Golden-Hawks-UAV projesindeki 8 deneme uçuşuyla ayarlandı.
+
+# ================= Durum kestirimi =================
+# 3 = EKF3 (gerçek uçaktaki gibi Kalman filtresi). 10 olsaydı SITL "kusursuz" simülasyon
+# durumunu kullanırdı; gerçekçi olsun diye EKF3.
+AHRS_EKF_TYPE    3
+
+# ================= Kalkış (NAV_TAKEOFF) =================
+# Hedef irtifa görevdeki NAV_TAKEOFF'ta verilir; TKOFF_ALT sadece TAKEOFF modu için.
+TKOFF_ALT        50
+# Pist kalkışı: arm + AUTO'ya geçince gaz hemen açılır (0 = ivme şartı yok).
+# El/katapult atışında 15 m/s/s gibi bir değer verilir (uçak fırlatılınca motor çalışır).
+TKOFF_THR_MINACC 0
+# Kalkışta kullanılacak azami gaz (%)
+TKOFF_THR_MAX    100
+# Yerde bu hıza (m/s) kadar burun TKOFF_GND_PITCH'te tutulur, sonra kalkış pitch'ine geçilir.
+# AIRSPEED_MIN=12'nin biraz altı.
+TKOFF_ROTATE_SPD 11
+TKOFF_GND_PITCH  5
+# Bu irtifanın (m) altında kanatlar düz tutulur (kanat ucu yere sürtmesin)
+TKOFF_LVL_ALT    10
+# Kalkış tırmanışında izin verilen en fazla pitch (derece)
+TKOFF_LVL_PITCH  15
+# Hedef irtifaya yaklaşırken pitch sınırı bu süre (s) içinde yumuşakça azaltılır
+TKOFF_PLIM_SEC   2
+# Kalkış bu sürede (s) tamamlanmazsa iptal; 0 = kapalı. Yarışmada güvenlik için açılabilir.
+TKOFF_TIMEOUT    0
+
+# ================= İniş (NAV_LAND) =================
+# Flare başlangıcı: yere LAND_FLARE_ALT metre kala YA DA temasa LAND_FLARE_SEC saniye kala.
+# Flare'de gaz azaltılır, burun kaldırılır, alçalma hızı TECS_LAND_SINK'e indirilmeye çalışılır.
+# 
+LAND_FLARE_ALT   2
+LAND_FLARE_SEC   1.5
+# Flare sonrası asgari pitch (derece). mini_talon_vtail.param'da 100 yazıyor: bu eski
+# santi-derece (LAND_PITCH_CD) değeri; 4.7'de birim derece ve aralık -20..20. 1° ile düzeltildi.
+LAND_PITCH_DEG   1
+# Ön-flare: bu irtifada / sürede hız LAND_PF_ARSPD'ye düşürülür (0 = kullanma)
+LAND_PF_ALT      10
+LAND_PF_SEC      6
+LAND_PF_ARSPD    0
+# Temastan kaç saniye sonra otomatik disarm
+LAND_DISARMDELAY 3
+# Yaklaşmada irtifa sapması bu kadar metreyi aşarsa süzülme eğimi yeniden hesaplanır
+LAND_SLOPE_RCALC 2
+# Yaklaşma sırasında rüzgar telafisi (%)
+LAND_WIND_COMP   50
+# İnişte gaz değişim hızı (%/s). Gazı flare'de ani değil ~1.6 s'de azaltır: bu modelde ani gaz
+# düşüşü kuyruğun yenemeyeceği burun-aşağı moment yaratıyor.
+# UYARI: düşük değer gaz ARTIRMAYI da yavaşlatır (pas geçme / stall riski). Belge <50 önermiyor.
+LAND_THR_SLEW    20
+# bit0 = flare'de gazı sıfırlama, THR_MIN'de tut. Gazebo modelinde pervane lift-drag ile
+# modellenmiş (alpha_stall ~80°); gaz 0'a inince gerçek dışı pitch sıçraması (+41°) oluyordu.
+# SİMÜLASYON GEÇİCİ ÇÖZÜMÜ – gerçek uçakta ayrıca değerlendirilmeli.
+LAND_OPTIONS     1
+THR_MIN          12
+
+# ================= TECS (hız / irtifa yönetimi) =================
+# Yaklaşma hızı (m/s) – sadece hava hızı sensörü VARSA kullanılır
+TECS_LAND_ARSPD  13
+# Hava hızı sensörü YOKSA (ARSPD_TYPE=0, bu model) yaklaşma hızını bu sabit gaz (%) belirler.
+# %45 → 11.7 m/s (AIRSPEED_MIN'in altı, flare'de kuyruk etkisiz); %55 → 13.4 m/s.
+TECS_LAND_THR    55
+# Flare sonrası hedef alçalma hızı (m/s) – küçük = yumuşak temas
+TECS_LAND_SINK   0.3
+# İnişte hız / irtifa önceliği: -1 = mesafeye göre otomatik (sonlara doğru irtifa öncelikli)
+TECS_LAND_SPDWGT -1
+# Flare sırasında izin verilen azami pitch (derece)
+TECS_LAND_PMAX   10
+# Flare yükseklik takibinin zaman sabiti (s)
+TECS_LAND_TCONST 2
+# Yaklaşmada izin verilen azami alçalma hızı (m/s); 0 = TECS_SINK_MAX kullan
+TECS_APPR_SMAX   0
+
+# ================= Seyrüsefer =================
+# Waypoint'e bu mesafede (m) varıldı sayılır
+WP_RADIUS        30
+# RTL olursa (ör. failsafe): 2 = görevdeki DO_LAND_START'a doğrudan git ve otomatik in
+RTL_AUTOLAND     2
+
+# ================= V-kuyruk karıştırma ve pitch kontrolü =================
+# mini_talon'da 0.5 → ruddervator'lar sadece 1250-1750 µs oynayabiliyordu; yavaş yaklaşmada
+# pitch komutu doydu. 1.0 → tam aralık (1000-2000).
+MIXING_GAIN      1.0
+# MIXING_GAIN 2 katına çıkınca döngünün etkin kazancı da 2 kat oldu → flare'de salınım.
+# Mini Talon'un ayarlı döngü kazancını korumak için pitch rate PID'leri ve rudder karışımı YARIYA:
+PTCH_RATE_P      0.053827
+PTCH_RATE_I      0.344797
+PTCH_RATE_D      0.001235
+PTCH_RATE_FF     0.344797
+PTCH_RATE_IMAX   0.333
+KFF_RDDRMIX      0.25
