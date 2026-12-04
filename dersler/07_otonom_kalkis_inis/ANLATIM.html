@@ -73,7 +73,7 @@ izliyor.</b> Bu yüzden kodu Ctrl+C ile durdursan bile uçak uçmaya devam eder.
 <tr><th>Evre</th><th>Ne olur</th></tr>
 <tr><td><b>Yaklaşma</b></td><td>Uçak tur atıp pistin hizasına gelir</td></tr>
 <tr><td><b>Süzülme</b></td><td>Yaklaşık 3° eğimle iniş noktasına doğru alçalır</td></tr>
-<tr><td><b>Flare</b></td><td>Yere ~2 m kala gazı azaltır ve burnunu kaldırır. Amaç yere yavaşça değmek</td></tr>
+<tr><td><b>Flare</b></td><td>Yere ~1 m kala gazı azaltır ve burnunu kaldırır. Amaç yere yavaşça değmek</td></tr>
 <tr><td><b>Temas</b></td><td>Tekerler yere değer, uçak durur, birkaç saniye sonra kendini disarm eder</td></tr>
 </table>
 <p>Bu evrelerin ayarları (<code>LAND_FLARE_ALT</code>, <code>TECS_LAND_SINK</code> vb.) <code>params/minitalon_egitim.param</code>
@@ -106,13 +106,12 @@ dosyasında, her birinin ne işe yaradığı yazılı.</p>
 <pre>venv/bin/python dersler/07_otonom_kalkis_inis/uygulama/kalkis_inis.py</pre></li>
   <li>Gazebo'da izle: kalkış, sağa dönüş, uzun düz bacak, finale dönüş, süzülme, flare, teker koyma.</li>
   <li>Terminalde <code>[OLAY]</code> satırlarını ve uçağın kendi mesajlarını (<code>&gt;&gt;</code> ile başlayanlar) takip et:
-    <code>Mission: 7 Land</code>, <code>Flare 1.9m ...</code>, <code>Auto disarmed</code>.</li>
+    <code>Mission: 7 Land</code>, <code>Flare 0.9m ...</code>, <code>Auto disarmed</code>.</li>
   <li>Sondaki rapora bak. Bugünkü ayarlarla tipik sonuç:
 <pre>Kalkış : BAŞARILI  (hedef 50 m, en yüksek 60.1 m, 8 s'de)
-İniş   : BAŞARISIZ (pist içinde=True, son 3 m'de en büyük alçalma 1.52 m/s, sınır 1.5 m/s -> SERT İNİŞ)
-Duruş  : pist ekseninde -327.7 m ileri, -0.0 m sağ</pre>
-    Uçak pistin tam ortasına indi ama yere değme hızı sınırın biraz üstünde. Bu, Gazebo'daki uçak modelinin
-    fazla güçlü motorundan kaynaklanıyor ve aşağıdaki ilk denemenin konusu.</li>
+İniş   : BAŞARILI  (pist içinde=True, son 3 m'de en büyük alçalma 0.77 m/s, sınır 1.5 m/s)
+Duruş  : pist ekseninde -305.8 m ileri, -0.1 m sağ</pre>
+    Uçak iniş noktasının birkaç metre önünde, pistin tam ortasında durdu.</li>
   <li>Uçuş kaydı <code>loglar/ucus_....csv</code> dosyasında. Bir tablo programında açıp irtifa sütununun grafiğini çiz.</li>
 </ol>
 </div>
@@ -121,8 +120,9 @@ Duruş  : pist ekseninde -327.7 m ileri, -0.0 m sağ</pre>
 <h2>Denemeler</h2>
 <p>Her denemede <b>tek</b> bir şey değiştir. Her denemeden önce <code>./sim.sh --wipe</code> ile aç.</p>
 <ol>
-  <li><b>İnişi başarılı yap:</b> <code>params/minitalon_egitim.param</code>'da <code>TECS_LAND_SINK</code>'i (flare'de hedef
-    alçalma hızı) 0.3'ten 0.2'ye çek. Sonuç değişti mi? Başka hangi ayarı denemek isterdin?</li>
+  <li><b>Flare'i erken başlat:</b> <code>params/minitalon_egitim.param</code>'da <code>LAND_FLARE_ALT</code>'ı 1'den 2'ye,
+    <code>LAND_FLARE_SEC</code>'i 1'den 1.5'e çek. Rapor "SERT İNİŞ" diyor mu? CSV'de flare'den sonra hava hızına bak:
+    gaz kesilince uçak hız kaybedip çöküyor. Denemeden sonra değerleri geri al.</li>
   <li><b>Güvenlik ağı:</b> uçak uzun düz bacaktayken (ekranda <code>WP=5</code>) QGroundControl'den veya
     <code>./sim.sh --konsol</code> ile açıp MAVProxy'den <code>mode RTL</code> ver. Uçak eve mi gidiyor, inişe mi geçiyor? Neden?</li>
   <li>Koddaki <code>INIS_NOKTASI = (-300, 0)</code>'ı <code>(-500, 0)</code> yap. Uçak yine pistte duruyor mu?</li>

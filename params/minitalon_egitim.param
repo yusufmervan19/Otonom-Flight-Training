@@ -32,9 +32,10 @@ TKOFF_TIMEOUT    0
 # ================= İniş (NAV_LAND) =================
 # Flare başlangıcı: yere LAND_FLARE_ALT metre kala YA DA temasa LAND_FLARE_SEC saniye kala.
 # Flare'de gaz azaltılır, burun kaldırılır, alçalma hızı TECS_LAND_SINK'e indirilmeye çalışılır.
-# 
-LAND_FLARE_ALT   2
-LAND_FLARE_SEC   1.5
+# Bu modelde flare'de gaz kesilince hız düşüp alçalma ARTIYOR (2 m'de başlayınca ~1.5 m/s'yle
+# değiyordu). Flare'i 1 m'ye geciktirmek temas hızını ~0.8 m/s'ye indirdi.
+LAND_FLARE_ALT   1
+LAND_FLARE_SEC   1
 # Flare sonrası asgari pitch (derece). mini_talon_vtail.param'da 100 yazıyor: bu eski
 # santi-derece (LAND_PITCH_CD) değeri; 4.7'de birim derece ve aralık -20..20. 1° ile düzeltildi.
 LAND_PITCH_DEG   1
